@@ -1381,7 +1381,7 @@
       var CARDS_CATALOG = {
   "schema_version": 1,
   "verified_at": "2026-12",
-  "disclaimer": "本公开卡库参数基于 2026-12 各发卡行官网公开条款整理，仅供个人记账防漏参考。部分报销需提前在网银 Enrollment 激活或满足消费门槛；实际年费、福利细则与老用户续卡过渡时间请以发卡行最新持卡人协议为准。",
+  "disclaimer": "本公开卡库参数基于 2026-12 各发卡行官网公开条款整理，专注防漏「每月 / 每季 / 每半年 / 自然年 / 开卡周年」等 1 年及以内周期易过期的固定报销额度；每 4–4.5 年一次的 Global Entry / TSA PreCheck 申请费报销、一次性开卡奖励及按单次入住触发的酒店住店体验金不列入周期倒计时列表（已在对应卡片备注中提示）。部分报销需提前在网银 Enrollment 激活或满足消费门槛；实际年费、福利细则与老用户续卡过渡时间请以发卡行最新持卡人协议为准。",
   "cards": [
     {
       "catalogId": "chase-sapphire-preferred",
@@ -1418,7 +1418,7 @@
       "catalogId": "chase-sapphire-reserve",
       "name": "Chase Sapphire Reserve",
       "issuer": "Chase",
-      "keywords": "csr 蓝宝石高端 贵宾厅 ur",
+      "keywords": "csr 蓝宝石高端 贵宾厅 lyft peloton ur",
       "annualFee": 795,
       "pointName": "UR",
       "pointCpp": 1.6,
@@ -1429,7 +1429,7 @@
         "hotels": 4,
         "other": 1
       },
-      "notes": "2025–2026 改版后年费 $795：Chase Travel 8x，航司与酒店直订 4x，全球餐饮 3x；含 Sapphire Lounge 与 Priority Pass。",
+      "notes": "2025–2026 改版后年费 $795：Chase Travel 8x，航司与酒店直订 4x，全球餐饮 3x；含 Sapphire Lounge、Priority Pass、Apple TV+ 与 Apple Music 免费会员激活及 Global Entry/TSA PreCheck 报销（每 4 年）；自然年刷满 $75,000 可额外解锁 $250 The Shops 报销与 $500 西南航空抵扣等高消费阶梯礼遇。",
       "benefits": [
         {
           "title": "年度通用旅行报销",
@@ -1442,6 +1442,12 @@
           "cap": 500,
           "cadence": "自然年",
           "note": "Chase Travel 旗下 The Edit 预付连住≥2晚，单次最高抵 $250，全年最高 $500"
+        },
+        {
+          "title": "Chase Travel 指定精选酒店报销",
+          "cap": 250,
+          "cadence": "自然年",
+          "note": "预订参与活动的精选合作酒店品牌（如 IHG/Montage/Pendry 等）符合连住条件享最高 $250 报销（当前条款有效期至 2026-12-31）"
         },
         {
           "title": "Exclusive Tables 餐饮半年报销",
@@ -1457,9 +1463,21 @@
         },
         {
           "title": "DoorDash 月度优惠券包",
-          "cap": 25,
+          "cap": 35,
           "cadence": "每月",
-          "note": "激活 DashPass 后含 $5 餐厅券 + 两张 $10 非餐厅杂货券"
+          "note": "激活免费 DashPass 后每月享 $15 通用/餐饮优惠 + 两张 $10 非餐厅杂货便利店券（合计 $35/月）"
+        },
+        {
+          "title": "Lyft 月度打车抵扣",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "绑卡享每月最高 $10 Lyft 站内打车额度（全年 $120，月底清零）"
+        },
+        {
+          "title": "Peloton 会员月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "符合条件的 Peloton App 或全功能会员订阅每月最高返 $10（全年 $120）"
         }
       ]
     },
@@ -1479,7 +1497,14 @@
         "other": 1
       },
       "notes": "$0 年费：每季度轮换类别 5x（需手动激活，前 $1,500 消费），餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转点。",
-      "benefits": []
+      "benefits": [
+        {
+          "title": "DoorDash 非餐厅季度优惠券",
+          "cap": 10,
+          "cadence": "每季",
+          "note": "需处于激活的 DashPass 会员期内（Freedom 系列含 6 个月免费试用，活动至 2027-12-31），每季度享 1 次 $10 非餐厅杂货立减"
+        }
+      ]
     },
     {
       "catalogId": "chase-freedom-classic",
@@ -1515,7 +1540,14 @@
         "other": 1.5
       },
       "notes": "$0 年费日常兜底卡：万物 1.5x，餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转为 UR 积分。",
-      "benefits": []
+      "benefits": [
+        {
+          "title": "DoorDash 非餐厅季度优惠券",
+          "cap": 10,
+          "cadence": "每季",
+          "note": "需处于激活的 DashPass 会员期内（Freedom 系列含 6 个月免费试用，活动至 2027-12-31），每季度享 1 次 $10 非餐厅杂货立减"
+        }
+      ]
     },
     {
       "catalogId": "chase-prime-visa",
@@ -1557,6 +1589,12 @@
           "cap": 180,
           "cadence": "开卡周年",
           "note": "续卡交年费后发放 1 张 Category 1–4 标准免房券，按保守估值 $180 记账防过期"
+        },
+        {
+          "title": "DoorDash 非餐厅季度优惠券",
+          "cap": 10,
+          "cadence": "每季",
+          "note": "需处于激活的 DashPass 会员期内（联名卡含 12 个月免费 DashPass，活动至 2027-12-31），每季度享 1 次 $10 非餐厅杂货立减"
         }
       ]
     },
@@ -1576,7 +1614,14 @@
         "other": 1
       },
       "notes": "$0 年费万豪抽屉卡：每年自动获赠 5 个万豪定级房晚（Elite Night Credits）与银卡会籍；万豪住店 3x，买菜/网约车/外卖 2x。",
-      "benefits": []
+      "benefits": [
+        {
+          "title": "DoorDash 非餐厅季度优惠券",
+          "cap": 10,
+          "cadence": "每季",
+          "note": "需处于激活的 DashPass 会员期内（联名卡含 12 个月免费 DashPass，活动至 2027-12-31），每季度享 1 次 $10 非餐厅杂货立减"
+        }
+      ]
     },
     {
       "catalogId": "chase-marriott-boundless",
@@ -1600,6 +1645,18 @@
           "cap": 180,
           "cadence": "开卡周年",
           "note": "续卡周年发放 1 张 35,000 分免房券（可自补最高 15,000 分），按保守估值 $180 记账防过期"
+        },
+        {
+          "title": "直订机票满额半年报销",
+          "cap": 50,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月在航司直接购票满 $250 各返 $50（全年最高 $100，限时活动请以账户条款为准）"
+        },
+        {
+          "title": "DoorDash 非餐厅季度优惠券",
+          "cap": 10,
+          "cadence": "每季",
+          "note": "需处于激活的 DashPass 会员期内（联名卡含 12 个月免费 DashPass，活动至 2027-12-31），每季度享 1 次 $10 非餐厅杂货立减"
         }
       ]
     },
@@ -1655,13 +1712,19 @@
         "hotels": 2,
         "other": 1
       },
-      "notes": "首年通常免年费，改版后次年起 $150；含本人及同行 1 人首件免费托运、每年 2 张 United Club 单次券；美联航/餐饮/酒店直订 2x。",
+      "notes": "首年通常免年费，改版后次年起 $150；含本人及同行 1 人首件免费托运、每年 2 张 United Club 单次券及 Global Entry/TSA PreCheck 报销（每 4 年）；美联航/餐饮/酒店直订 2x。",
       "benefits": [
         {
           "title": "United Hotels 预付酒店周年报销",
           "cap": 100,
           "cadence": "开卡周年",
           "note": "前两笔 United Hotels 预付预订各返最高 $50，每开卡周年共 $100"
+        },
+        {
+          "title": "JSX 半私密包机年度报销",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "直接购买 JSX 航班每开卡周年自动报销最高 $100"
         },
         {
           "title": "网约车月度报销 (需激活)",
@@ -1698,7 +1761,7 @@
         "hotels": 2,
         "other": 1
       },
-      "notes": "改版后年费 $350：美联航消费 3x、其他旅行与餐饮 2x；含本人及同行 1 人前两件免费托运行李与每年 1,000 PQP 定级加分。",
+      "notes": "改版后年费 $350：美联航消费 3x、其他旅行与餐饮 2x；含本人及同行 1 人前两件免费托运行李、每年 1,000 PQP 定级加分及 Global Entry/TSA PreCheck 报销（每 4 年）。",
       "benefits": [
         {
           "title": "United TravelBank 周年机票金",
@@ -1711,6 +1774,12 @@
           "cap": 150,
           "cadence": "开卡周年",
           "note": "通过指定精选酒店渠道预付预订每年最高报销 $150"
+        },
+        {
+          "title": "JSX 半私密包机年度报销",
+          "cap": 150,
+          "cadence": "开卡周年",
+          "note": "直接购买 JSX 航班每开卡周年自动报销最高 $150"
         },
         {
           "title": "10,000 里程换票抵扣券 (估值)",
@@ -1747,13 +1816,19 @@
         "hotels": 2,
         "other": 1
       },
-      "notes": "改版后年费 $695：自带完整 United Club 会员（单独买价值 $750+）、两件免费托运行李、Premier Access 及每年 1,500 PQP 定级起步。",
+      "notes": "改版后年费 $695：自带完整 United Club 会员（单独买价值 $750+）、两件免费托运行李、Premier Access、每年 1,500 PQP 定级起步及 Global Entry/TSA PreCheck 报销（每 4 年）。",
       "benefits": [
         {
           "title": "Renowned Hotels 酒店周年报销",
           "cap": 200,
           "cadence": "开卡周年",
           "note": "通过指定精选酒店渠道预付预订每年最高报销 $200"
+        },
+        {
+          "title": "JSX 半私密包机年度报销",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "直接购买 JSX 航班每开卡周年自动报销最高 $200"
         },
         {
           "title": "网约车月度报销 (需激活)",
@@ -1804,7 +1879,7 @@
       "catalogId": "chase-ink-cash",
       "name": "Chase Ink Business Cash",
       "issuer": "Chase",
-      "keywords": "cic 商业卡 办公店 话费网费 5x 免年费 ur",
+      "keywords": "cic 商业卡 办公店 话费网费 instacart 5x 免年费 ur",
       "annualFee": 0,
       "pointName": "UR",
       "pointCpp": 1.6,
@@ -1816,7 +1891,14 @@
         "other": 1
       },
       "notes": "$0 年费商业神卡：办公用品店（Staples/Office Depot 买礼卡）与网费/有线电视/手机话费享 5x（前 $25,000/年），餐饮与加油站 2x；配合 CSP/CSR/CIP 可转 UR。",
-      "benefits": []
+      "benefits": [
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "需在 Instacart 绑卡激活，每月自动发放 $20 抵扣额度（有效期至 2027-12-31，月底清零）"
+        }
+      ]
     },
     {
       "catalogId": "chase-ink-preferred",
@@ -1883,7 +1965,7 @@
       "catalogId": "amex-platinum",
       "name": "Amex Platinum",
       "issuer": "American Express",
-      "keywords": "个人白金卡 贵宾厅 fhr lululemon resy mr",
+      "keywords": "个人白金卡 贵宾厅 fhr lululemon resy equinox oura mr",
       "annualFee": 895,
       "pointName": "MR",
       "pointCpp": 1.6,
@@ -1894,7 +1976,7 @@
         "hotels": 5,
         "other": 1
       },
-      "notes": "2025末–2026 改版后年费 $895（原 Saks 报销已于 2026 年中下线）：航司直订机票 5x，Amex Travel 预付酒店 5x，含 Centurion 等全球贵宾厅。",
+      "notes": "2025末–2026 改版后年费 $895（原 Saks 报销已于 2026 年中下线）：航司直订机票 5x，Amex Travel 预付酒店 5x，含 Centurion 等全球贵宾厅、Walmart+ 月费报销及 Global Entry/TSA PreCheck 报销（每 4–4.5 年）。",
       "benefits": [
         {
           "title": "FHR / THC 预付酒店半年报销",
@@ -1913,6 +1995,18 @@
           "cap": 75,
           "cadence": "每季",
           "note": "需先 Enrollment；每季度 $75，全年共 $300"
+        },
+        {
+          "title": "Equinox 健身/App 年度报销",
+          "cap": 300,
+          "cadence": "自然年",
+          "note": "需先 Enrollment；适用于 Equinox 俱乐部会籍或 Equinox+ 数字订阅，每年最高报销 $300"
+        },
+        {
+          "title": "Oura Ring 智能戒指年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "需先 Enrollment；在 ouraring.com 直接购买智能戒指硬件每自然年最高报销 $200（不含会员月费与配件）"
         },
         {
           "title": "数字娱乐流媒体月度报销",
@@ -2025,7 +2119,7 @@
       "catalogId": "amex-business-platinum",
       "name": "Amex Business Platinum",
       "issuer": "American Express",
-      "keywords": "商业白金卡 biz plat fhr dell 话费 hilton mr",
+      "keywords": "商业白金卡 biz plat fhr dell 话费 hilton indeed adobe mr",
       "annualFee": 895,
       "pointName": "MR",
       "pointCpp": 1.6,
@@ -2036,7 +2130,7 @@
         "hotels": 5,
         "other": 1
       },
-      "notes": "改版后年费 $895：Amex Travel 订机票与预付酒店 5x，大额单笔 ≥$5,000 或指定商业类别 2x；另含 Indeed ($90/季) 与 Adobe (满$600返$250) 等企业软件报销。",
+      "notes": "改版后年费 $895：Amex Travel 订机票与预付酒店 5x，大额单笔 ≥$5,000 或指定商业类别 2x；含 Centurion 等全球贵宾厅与 Global Entry/TSA PreCheck 报销（每 4–4.5 年）。",
       "benefits": [
         {
           "title": "FHR / THC 预付酒店半年报销",
@@ -2051,10 +2145,22 @@
           "note": "需先 Enrollment/注册希尔顿商业计划，每季度在希尔顿消费最高报销 $50（全年 $200）"
         },
         {
+          "title": "Indeed 招聘平台季度报销",
+          "cap": 90,
+          "cadence": "每季",
+          "note": "需先 Enrollment；每季度在 Indeed 美国消费最高报销 $90（全年 $360）"
+        },
+        {
           "title": "美国手机话费月度报销",
           "cap": 10,
           "cadence": "每月",
           "note": "需先 Enrollment；直接付美国运营商无线话费每月返 $10（全年 $120）并触发手机保险"
+        },
+        {
+          "title": "Adobe 企业软件满额年度报销",
+          "cap": 250,
+          "cadence": "自然年",
+          "note": "需先 Enrollment；每自然年在 Adobe 美国直接消费满 $600 返 $250"
         },
         {
           "title": "Dell 美国官网年度基础报销",
@@ -2091,7 +2197,7 @@
         "hotels": 6,
         "other": 2
       },
-      "notes": "万豪旗舰卡（俗称大聪明）：持卡即送万豪白金（Platinum）会籍（享双人早餐与酒廊）+ 每年 25 个定级房晚 + Priority Pass。",
+      "notes": "万豪旗舰卡（俗称大聪明）：持卡即送万豪白金（Platinum）会籍（享双人早餐与酒廊）+ 每年 25 个定级房晚 + Priority Pass + Global Entry/TSA PreCheck 报销（每 4–4.5 年）；按指定专享费率连住 ≥2 晚丽思卡尔顿或瑞吉酒店每次入住享 $100 住店挂账额度。",
       "benefits": [
         {
           "title": "全球餐饮月度报销",
@@ -2122,7 +2228,7 @@
         "hotels": 14,
         "other": 3
       },
-      "notes": "持卡即送希尔顿最高等级钻石（Diamond）会籍（享双人早餐/餐饮额度与行政酒廊）。",
+      "notes": "持卡即送希尔顿最高等级钻石（Diamond）会籍（享双人早餐/餐饮额度与行政酒廊）；通过指定专享渠道连住 ≥2 晚华尔道夫（Waldorf Astoria）或康莱德（Conrad）每次入住享 $100 住店挂账额度。",
       "benefits": [
         {
           "title": "Hilton Resort 度假村半年报销",
@@ -2325,7 +2431,7 @@
         "hotels": 10,
         "other": 2
       },
-      "notes": "日常万物无脑 2x 兜底，Capital One Travel 订酒店/租车 10x、订机票 5x；主卡含 Capital One Lounge 与 Priority Pass。",
+      "notes": "日常万物无脑 2x 兜底，Capital One Travel 订酒店/租车 10x、订机票 5x；主卡含 Capital One Lounge、Priority Pass 及 Global Entry/TSA PreCheck 报销（每 4 年），订 Premier Collection 酒店每次入住享 $100 住店体验金。",
       "benefits": [
         {
           "title": "Capital One Travel 年度旅行报销",
@@ -2356,7 +2462,7 @@
         "hotels": 5,
         "other": 2
       },
-      "notes": "$95 年费日常万物无脑 2x 里程卡，Capital One Travel 订酒店/民宿/租车 5x，含最高 $120 Global Entry / TSA PreCheck 报销（每 4 年）。",
+      "notes": "$95 年费日常万物无脑 2x 里程卡，Capital One Travel 订酒店/民宿/租车 5x；预订 Lifestyle Collection 精选酒店每次入住享 $50 住店体验金，另含最高 $120 Global Entry / TSA PreCheck 报销（每 4 年）。",
       "benefits": []
     },
     {
@@ -2489,8 +2595,15 @@
         "hotels": 1,
         "other": 1
       },
-      "notes": "首年通常免年费，当前年费 $99（注：官方已预告 2027-01 起续卡/新申将升级为 $150 年费并新增 $100 机上消费报销与 Walmart+）；含美航境内首件免费托运，美航/餐饮/加油 2x；周年刷满 $20k 送 $125 美航机票券。",
-      "benefits": []
+      "notes": "首年通常免年费，当前年费 $99（注：官方已预告 2027-01 起续卡/新申将升级为 $150 年费并新增 $100 机上消费报销与 Walmart+）；含美航境内首件免费托运，美航/餐饮/加油 2x。",
+      "benefits": [
+        {
+          "title": "美航 $125 机票折扣券 (需年刷满 $20k)",
+          "cap": 125,
+          "cadence": "开卡周年",
+          "note": "注意消费门槛：开卡周年内刷满 $20,000 且续卡后发放 $125 美航机票抵扣券；未计划刷满可忽略或在编辑中移除"
+        }
+      ]
     },
     {
       "catalogId": "citi-aadvantage-executive",
@@ -2556,7 +2669,7 @@
         "hotels": 1,
         "other": 1
       },
-      "notes": "Alaska 阿拉斯加与夏威夷航空合并计划高端卡：餐饮、全部外币消费及自家航司均 3x；周年送 10,000 定级积分，直订航班延误≥2小时享 $50 即时补偿。",
+      "notes": "Alaska 阿拉斯加与夏威夷航空合并计划高端卡：餐饮、全部外币消费及自家航司均 3x；周年送 10,000 定级积分，直订航班延误≥2小时享 $50 即时补偿，另含 Global Entry/TSA PreCheck 报销（每 4 年）。",
       "benefits": [
         {
           "title": "25K 全球里程同行抵扣券 (估值)",
@@ -2569,6 +2682,12 @@
           "cap": 100,
           "cadence": "每季",
           "note": "每季度发放 2 张阿拉斯加贵宾厅券（全年 8 张），按单季估值 $100 记账防过期"
+        },
+        {
+          "title": "阿拉斯加机上 Wi-Fi 季度免单券 (2张)",
+          "cap": 16,
+          "cadence": "每季",
+          "note": "每自然季度发放 2 张机上 Wi-Fi 免单通行证（全年共 8 张），按单张约 $8 合 $16/季记账防过期"
         }
       ]
     },
@@ -2686,7 +2805,7 @@
         "hotels": 2,
         "other": 1
       },
-      "notes": "Bilt 中端主力卡：每年在「餐饮 3x」或「超市 3x（前 $25k）」中二选一锁定（导入后可在编辑中将未选类别调为 1x）；旅行 2x；免手续费付房租/房贷按当期日常消费占比享 0.5x–1.25x。",
+      "notes": "Bilt 中端主力卡：每年在「餐饮 3x」或「超市 3x（前 $25k）」中二选一锁定（导入后可在编辑中将未选类别调为 1x）；旅行 2x；免手续费付房租/房贷按当期日常消费占比享 0.5x–1.25x（注：批卡一次性迎新赠 $200 Bilt Cash 非每年固定发放；账户内 Bilt Cash 可按每月 $10 兑换 Lyft 打车券等权益）。",
       "benefits": [
         {
           "title": "Bilt Travel 酒店半年报销",
@@ -2711,7 +2830,7 @@
         "hotels": 2,
         "other": 2
       },
-      "notes": "2026 Bilt 旗舰卡：日常万物无脑 2x Bilt 积分（高价值转点伙伴）、免手续费付房租/房贷攒点、含 Priority Pass 贵宾厅。",
+      "notes": "2026 Bilt 旗舰卡：日常万物无脑 2x Bilt 积分（高价值转点伙伴）、免手续费付房租/房贷攒点、含 Priority Pass 贵宾厅（注：Bilt App 内每月 $10 Lyft 打车券等月度权益通过消耗账户内 Bilt Cash 余额兑换，非独立额外现金报销，不重复计入总额）。",
       "benefits": [
         {
           "title": "Bilt Travel 酒店半年报销",
@@ -2723,7 +2842,7 @@
           "title": "Bilt Cash 年度抵扣金",
           "cap": 200,
           "cadence": "开卡周年",
-          "note": "每年发放 $200 Bilt Cash（有效期 12 个月）"
+          "note": "按最新 Bilt 2.0 规则于每个开卡周年发放 $200 Bilt Cash（有效期 12 个月；早期老账户可能按自然年重置）"
         }
       ]
     },
