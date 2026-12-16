@@ -1,0 +1,1430 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12",
+  "disclaimer": "本公开卡库参数基于 2026-12 各发卡行官网公开条款整理，仅供个人记账防漏参考。部分报销需提前在网银 Enrollment 激活或满足消费门槛；实际年费、福利细则与老用户续卡过渡时间请以发卡行最新持卡人协议为准。",
+  "cards": [
+    {
+      "catalogId": "chase-sapphire-preferred",
+      "name": "Chase Sapphire Preferred",
+      "issuer": "Chase",
+      "keywords": "csp 蓝宝石 个人卡 ur",
+      "annualFee": 95,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "线上买菜 3x（不含 Target/Walmart/批发商），Chase Travel 旅行 5x，开卡周年享 10% 消费积分加成。",
+      "benefits": [
+        {
+          "title": "Chase Travel 年度酒店报销",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "通过 Chase Travel 预订酒店每开卡周年最高报销 $100"
+        },
+        {
+          "title": "DoorDash 非餐厅每月券",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需激活 DashPass，适用于便利店/杂货非餐厅订单（有效期至 2029）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-sapphire-reserve",
+      "name": "Chase Sapphire Reserve",
+      "issuer": "Chase",
+      "keywords": "csr 蓝宝石高端 贵宾厅 ur",
+      "annualFee": 795,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "2025–2026 改版后年费 $795：Chase Travel 8x，航司与酒店直订 4x，全球餐饮 3x；含 Sapphire Lounge 与 Priority Pass。",
+      "benefits": [
+        {
+          "title": "年度通用旅行报销",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "任意旅行类别消费自动抵扣"
+        },
+        {
+          "title": "The Edit 精选酒店年度报销",
+          "cap": 500,
+          "cadence": "自然年",
+          "note": "Chase Travel 旗下 The Edit 预付连住≥2晚，单次最高抵 $250，全年最高 $500"
+        },
+        {
+          "title": "Exclusive Tables 餐饮半年报销",
+          "cap": 150,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $150（全年 $300），限指定合作餐厅"
+        },
+        {
+          "title": "StubHub / viagogo 演出票半年报销",
+          "cap": 150,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $150（全年 $300）"
+        },
+        {
+          "title": "DoorDash 月度优惠券包",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "激活 DashPass 后含 $5 餐厅券 + 两张 $10 非餐厅杂货券"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-freedom-flex",
+      "name": "Chase Freedom Flex",
+      "issuer": "Chase",
+      "keywords": "cff 季度5% 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费：每季度轮换类别 5x（需手动激活，前 $1,500 消费），餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转点。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-freedom-classic",
+      "name": "Chase Freedom (Classic Visa)",
+      "issuer": "Chase",
+      "keywords": "cf 老版freedom visa 季度5% costco 免年费",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典转卡版 Visa：每季度轮换类别 5x（需手动激活，前 $1,500 消费，批发俱乐部季度可刷 Costco），其余 1x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-freedom-unlimited",
+      "name": "Chase Freedom Unlimited",
+      "issuer": "Chase",
+      "keywords": "cfu 1.5x 兜底 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1.5,
+        "flights": 1.5,
+        "hotels": 1.5,
+        "other": 1.5
+      },
+      "notes": "$0 年费日常兜底卡：万物 1.5x，餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转为 UR 积分。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-prime-visa",
+      "name": "Prime Visa (Amazon)",
+      "issuer": "Chase",
+      "keywords": "amazon 亚马逊 whole foods 全食超市 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 5,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "卡本身 $0 年费（需持有效 Amazon Prime 会员享 5%）：Amazon、Amazon Fresh、Whole Foods 全食超市与 Chase Travel 5%，餐饮/加油/通勤 2%，无境外手续费。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-world-of-hyatt",
+      "name": "World of Hyatt",
+      "issuer": "Chase",
+      "keywords": "hyatt 凯悦 免房券 酒店卡",
+      "annualFee": 95,
+      "pointName": "Hyatt",
+      "pointCpp": 1.8,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "凯悦神卡：每年自动送 5 个定级房晚与 Discoverist 会籍；凯悦旗下消费 4x，餐饮/航司直订机票/公交通勤/健身房 2x；自然年刷满 $15,000 再送 1 张 Cat 1–4 免房券。",
+      "benefits": [
+        {
+          "title": "凯悦 Cat 1–4 年度免房券 (1晚估值)",
+          "cap": 180,
+          "cadence": "开卡周年",
+          "note": "续卡交年费后发放 1 张 Category 1–4 标准免房券，按保守估值 $180 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-marriott-bold",
+      "name": "Marriott Bonvoy Bold",
+      "issuer": "Chase",
+      "keywords": "marriott 万豪 抽屉卡 免年费",
+      "annualFee": 0,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 1,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$0 年费万豪抽屉卡：每年自动获赠 5 个万豪定级房晚（Elite Night Credits）与银卡会籍；万豪住店 3x，买菜/网约车/外卖 2x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-marriott-boundless",
+      "name": "Marriott Bonvoy Boundless",
+      "issuer": "Chase",
+      "keywords": "marriott 万豪 35k 免房券",
+      "annualFee": 95,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 1,
+        "hotels": 6,
+        "other": 2
+      },
+      "notes": "每年自动获赠 15 个万豪定级房晚；万豪酒店 6x，餐饮/超市/加油合并前 $6,000 享 3x。",
+      "benefits": [
+        {
+          "title": "万豪 35K 年度免房券 (1晚估值)",
+          "cap": 180,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放 1 张 35,000 分免房券（可自补最高 15,000 分），按保守估值 $180 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-ihg-premier",
+      "name": "IHG One Rewards Premier",
+      "issuer": "Chase",
+      "keywords": "ihg 洲际 假日酒店 免房券",
+      "annualFee": 150,
+      "pointName": "IHG",
+      "pointCpp": 0.5,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 3,
+        "flights": 5,
+        "hotels": 10,
+        "other": 3
+      },
+      "notes": "改版后新申请年费 $150（老持卡人 2027 续卡起过渡）；自带 IHG 白金会籍与积分房住三送一（第 4 晚免费）。",
+      "benefits": [
+        {
+          "title": "IHG 50K 年度免房券 (1晚估值)",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放最高 50,000 分免房券（可自补积分升级），按保守估值 $200 记账"
+        },
+        {
+          "title": "IHG 住店餐饮季度抵扣券",
+          "cap": 25,
+          "cadence": "每季",
+          "note": "每季度 1 张 $25 IHG 酒店内餐饮券，全年共 $100"
+        },
+        {
+          "title": "直订机票满额年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "航司直订机票满 $250 返 $100（活动期至 2027-12-31，请以账户条款为准）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-explorer",
+      "name": "United Explorer",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 航空卡 托运行李",
+      "annualFee": 150,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "首年通常免年费，改版后次年起 $150；含本人及同行 1 人首件免费托运、每年 2 张 United Club 单次券；美联航/餐饮/酒店直订 2x。",
+      "benefits": [
+        {
+          "title": "United Hotels 预付酒店周年报销",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "前两笔 United Hotels 预付预订各返最高 $50，每开卡周年共 $100"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 5,
+          "cadence": "每月",
+          "note": "每年需在账户 opt-in 激活，每月网约车最高返 $5（全年 $60）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "每月最高 $10 Instacart 抵扣额度（全年共 $120）"
+        },
+        {
+          "title": "Avis / Budget 租车年度报销",
+          "cap": 50,
+          "cadence": "开卡周年",
+          "note": "符合条件的 Avis/Budget 租车消费最高获 $50 TravelBank/报销"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-quest",
+      "name": "United Quest",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 中高端 travelbank",
+      "annualFee": 350,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "改版后年费 $350：美联航消费 3x、其他旅行与餐饮 2x；含本人及同行 1 人前两件免费托运行李与每年 1,000 PQP 定级加分。",
+      "benefits": [
+        {
+          "title": "United TravelBank 周年机票金",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "每开卡周年自动发放 $200 美联航 TravelBank 余额"
+        },
+        {
+          "title": "Renowned Hotels 酒店周年报销",
+          "cap": 150,
+          "cadence": "开卡周年",
+          "note": "通过指定精选酒店渠道预付预订每年最高报销 $150"
+        },
+        {
+          "title": "10,000 里程换票抵扣券 (估值)",
+          "cap": 120,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放 10,000 里程奖励票抵扣额度，按保守估值 $120 记账"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 8,
+          "cadence": "每月",
+          "note": "需 opt-in 激活，平月 $8、12月 $12（全年最高 $100）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每月合计最高 $15 Instacart 抵扣（全年共 $180）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-club",
+      "name": "United Club",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 无限贵宾厅",
+      "annualFee": 695,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "改版后年费 $695：自带完整 United Club 会员（单独买价值 $750+）、两件免费托运行李、Premier Access 及每年 1,500 PQP 定级起步。",
+      "benefits": [
+        {
+          "title": "Renowned Hotels 酒店周年报销",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "通过指定精选酒店渠道预付预订每年最高报销 $200"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 12,
+          "cadence": "每月",
+          "note": "需 opt-in 激活，平月 $12、12月 $18（全年最高 $150）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "每月合计最高 $20 Instacart 抵扣（全年共 $240）"
+        },
+        {
+          "title": "Avis / Budget 租车年度奖励",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "符合条件的 Avis/Budget 租车最高返 $100 TravelBank"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-southwest-priority",
+      "name": "Southwest Rapid Rewards Priority",
+      "issuer": "Chase",
+      "keywords": "sw 西南航空 选座 同行票",
+      "annualFee": 229,
+      "pointName": "SW",
+      "pointCpp": 1.3,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "选座制改版后年费 $229（原 $75 报销与 4 次登机升舱已随新座位制取消）：含购票免费选 Preferred 座位、起飞前 48 小时免费升 Extra Legroom、首件免费托运、西南机票 4x、餐饮加油 2x。",
+      "benefits": [
+        {
+          "title": "周年 7,500 西南积分纪念礼 (等值)",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "每年续卡周年自动发放 7,500 点西南航空积分（等值约 $100 机票）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-ink-cash",
+      "name": "Chase Ink Business Cash",
+      "issuer": "Chase",
+      "keywords": "cic 商业卡 办公店 话费网费 5x 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费商业神卡：办公用品店（Staples/Office Depot 买礼卡）与网费/有线电视/手机话费享 5x（前 $25,000/年），餐饮与加油站 2x；配合 CSP/CSR/CIP 可转 UR。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-ink-preferred",
+      "name": "Chase Ink Business Preferred",
+      "issuer": "Chase",
+      "keywords": "cip 商业卡 旅行3x 转点卡 ur",
+      "annualFee": 95,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$95 商业转点主卡：广泛旅行（机票/酒店/租车/过路费/打车）、快递邮寄、网费话费、广告投放合并前 $150,000 享 3x UR，自带最高 $1,000 手机保险。",
+      "benefits": []
+    },
+    {
+      "catalogId": "amex-gold",
+      "name": "Amex Gold",
+      "issuer": "American Express",
+      "keywords": "金卡 买菜吃饭4x mr",
+      "annualFee": 325,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 4,
+        "grocery": 4,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "全球餐厅 4x（前 $50,000/年）、美国超市买菜 4x（前 $25,000/年）、航司直订机票 3x。",
+      "benefits": [
+        {
+          "title": "Uber / Uber Eats 月度金",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "绑卡至 Uber 账户每月自动到账 $10，月底清零"
+        },
+        {
+          "title": "指定餐饮月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；适用于 Grubhub、Five Guys、Cheesecake Factory 等"
+        },
+        {
+          "title": "Resy 餐厅半年报销",
+          "cap": 50,
+          "cadence": "每半年",
+          "note": "需先 Enrollment；1–6月与7–12月各 $50，限美国 Resy 合作餐厅"
+        },
+        {
+          "title": "Dunkin' 月度咖啡报销",
+          "cap": 7,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Dunkin' 消费或充值每月最高 $7"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-platinum",
+      "name": "Amex Platinum",
+      "issuer": "American Express",
+      "keywords": "个人白金卡 贵宾厅 fhr lululemon resy mr",
+      "annualFee": 895,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 5,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "2025末–2026 改版后年费 $895（原 Saks 报销已于 2026 年中下线）：航司直订机票 5x，Amex Travel 预付酒店 5x，含 Centurion 等全球贵宾厅。",
+      "benefits": [
+        {
+          "title": "FHR / THC 预付酒店半年报销",
+          "cap": 300,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $300（全年 $600），限 Amex Travel 预付 FHR 或连住≥2晚 THC"
+        },
+        {
+          "title": "Resy 餐厅季度报销",
+          "cap": 100,
+          "cadence": "每季",
+          "note": "需先 Enrollment；每季度 $100，全年共 $400"
+        },
+        {
+          "title": "Lululemon 季度报销",
+          "cap": 75,
+          "cadence": "每季",
+          "note": "需先 Enrollment；每季度 $75，全年共 $300"
+        },
+        {
+          "title": "数字娱乐流媒体月度报销",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "需先 Enrollment；适用于 YouTube Premium、Disney+、Hulu、NYT、WSJ 等"
+        },
+        {
+          "title": "Uber Cash 月度出行外卖金",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每月 $15（12月共 $35，全年 $200）；另含最高 $120/年 Uber One 会员年费报销"
+        },
+        {
+          "title": "航司杂费年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "需指定 1 家美国航司，报销选座、行李等杂费"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 机场快速安检会员费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-green",
+      "name": "Amex Green (Classic Green)",
+      "issuer": "American Express",
+      "keywords": "绿卡 通勤旅行3x clear mr",
+      "annualFee": 150,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "广泛旅行（机票/酒店/OTA/游轮）、公共交通通勤（地铁/网约车/过路费）与全球餐厅全线 3x MR（注：原 LoungeBuddy 报销已下线）。",
+      "benefits": [
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 机场快速安检个人年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-blue-cash-preferred",
+      "name": "Amex Blue Cash Preferred",
+      "issuer": "American Express",
+      "keywords": "bcp 买菜6% 流媒体6% disney 返现",
+      "annualFee": 95,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 6,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，次年起 $95：美国超市买菜 6% 返现（前 $6,000/自然年）、美国主流流媒体订阅 6%、加油与公共交通/打车 3%。",
+      "benefits": [
+        {
+          "title": "Disney Bundle 流媒体月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；订阅符合条件的 Disney+ / Hulu / ESPN+ 套餐每月返 $10（全年 $120）"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-business-gold",
+      "name": "Amex Business Gold",
+      "issuer": "American Express",
+      "keywords": "商业金卡 biz gold grubhub walmart+ mr",
+      "annualFee": 375,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 4,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "商业金卡：每月自动识别前 2 大合格商业消费类别（含餐厅、加油、广告、软件电子设备、话费等，合并前 $150k/年）给 4x MR；Amex Travel 订机票酒店 3x。",
+      "benefits": [
+        {
+          "title": "Grubhub / 办公店 / UPS 月度报销",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Grubhub、办公用品店或 FedEx/UPS 消费每月最高返 $20（全年 $240）"
+        },
+        {
+          "title": "Walmart+ 月度会员费报销",
+          "cap": 13,
+          "cadence": "每月",
+          "note": "全额报销 Walmart+ 按月付费会员月费（约 $12.95+税）"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-business-platinum",
+      "name": "Amex Business Platinum",
+      "issuer": "American Express",
+      "keywords": "商业白金卡 biz plat fhr dell 话费 hilton mr",
+      "annualFee": 895,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 5,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "改版后年费 $895：Amex Travel 订机票与预付酒店 5x，大额单笔 ≥$5,000 或指定商业类别 2x；另含 Indeed ($90/季) 与 Adobe (满$600返$250) 等企业软件报销。",
+      "benefits": [
+        {
+          "title": "FHR / THC 预付酒店半年报销",
+          "cap": 300,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $300（全年 $600），限 Amex Travel 预付 FHR 或连住≥2晚 THC"
+        },
+        {
+          "title": "希尔顿酒店季度商业报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "需先 Enrollment/注册希尔顿商业计划，每季度在希尔顿消费最高报销 $50（全年 $200）"
+        },
+        {
+          "title": "美国手机话费月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；直接付美国运营商无线话费每月返 $10（全年 $120）并触发手机保险"
+        },
+        {
+          "title": "Dell 美国官网年度基础报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "需先 Enrollment；Dell 美国消费基础报销 $150/年"
+        },
+        {
+          "title": "航司杂费年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "需指定 1 家美国航司，报销选座、行李等杂费"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 会员年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-marriott-brilliant",
+      "name": "Marriott Bonvoy Brilliant",
+      "issuer": "American Express",
+      "keywords": "marriott 万豪大聪明 白金会籍 85k免房券",
+      "annualFee": 650,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 6,
+        "other": 2
+      },
+      "notes": "万豪旗舰卡（俗称大聪明）：持卡即送万豪白金（Platinum）会籍（享双人早餐与酒廊）+ 每年 25 个定级房晚 + Priority Pass。",
+      "benefits": [
+        {
+          "title": "全球餐饮月度报销",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "全球任意餐厅消费每月自动报销最高 $25（全年 $300，月初重置）"
+        },
+        {
+          "title": "万豪 85K 年度免房券 (1晚估值)",
+          "cap": 350,
+          "cadence": "开卡周年",
+          "note": "续卡周年后发放最高 85,000 分免房券（可自补 15k 分），按保守估值 $350 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-aspire",
+      "name": "Hilton Honors Aspire",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 钻石卡 免房券 resort",
+      "annualFee": 550,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 7,
+        "grocery": 3,
+        "flights": 7,
+        "hotels": 14,
+        "other": 3
+      },
+      "notes": "持卡即送希尔顿最高等级钻石（Diamond）会籍（享双人早餐/餐饮额度与行政酒廊）。",
+      "benefits": [
+        {
+          "title": "Hilton Resort 度假村半年报销",
+          "cap": 200,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $200（全年 $400），限官方 Resort 名录酒店挂房账消费"
+        },
+        {
+          "title": "季度机票直订报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "航司官网直订或 Amex Travel 机票每季度最高报销 $50，全年 $200"
+        },
+        {
+          "title": "希尔顿无限制年度免房券 (1晚估值)",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "每年 1 张全球几乎无积分上限的标准房免房券，按保守估值 $300 记账防过期"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 会员年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-surpass",
+      "name": "Hilton Honors Surpass",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 金卡 季度50",
+      "annualFee": 150,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 6,
+        "grocery": 6,
+        "flights": 3,
+        "hotels": 12,
+        "other": 3
+      },
+      "notes": "自带希尔顿金卡（Gold）会籍（含早餐/餐饮额度）；自然年消费满 $15,000 可额外获赠 1 张免房券。",
+      "benefits": [
+        {
+          "title": "希尔顿酒店消费季度报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "任意希尔顿旗下酒店直接消费每季度最高报销 $50，全年共 $200"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-honors",
+      "name": "Hilton Honors Card (无年费版)",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 抽屉卡 免年费",
+      "annualFee": 0,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 5,
+        "flights": 3,
+        "hotels": 7,
+        "other": 3
+      },
+      "notes": "$0 年费希尔顿抽屉/降级保留卡：自带希尔顿银卡会籍（积分房住四送一），无境外交易手续费。",
+      "benefits": []
+    },
+    {
+      "catalogId": "amex-delta-gold",
+      "name": "Delta SkyMiles Gold",
+      "issuer": "American Express",
+      "keywords": "delta 达美航空 托运行李",
+      "annualFee": 150,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，次年起 $150；达美里程票 85 折（TakeOff 15）与首件免费托运；自然年刷满 $10,000 送 $200 达美飞行券。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "通过 delta.com 的 Delta Stays 预付酒店或民宿每年最高报销 $100"
+        },
+        {
+          "title": "美国网约车月度报销 (续卡第2年起)",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "注意：续卡交年费后第 2 年起生效且需 Enrollment，每月最高 $10"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-delta-platinum",
+      "name": "Delta SkyMiles Platinum",
+      "issuer": "American Express",
+      "keywords": "delta 达美白金 同行票 resy",
+      "annualFee": 350,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "每年自动送 $2,500 MQD 定级进度，达美里程票 85 折（TakeOff 15），首件免费托运行李。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "通过 Delta Stays 预付酒店或民宿每年最高报销 $150"
+        },
+        {
+          "title": "Resy 餐厅月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Resy 合作餐厅每月最高 $10，全年 $120"
+        },
+        {
+          "title": "美国网约车月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国网约车每月最高 $10，全年 $120"
+        },
+        {
+          "title": "达美往返同行票 (续卡第2年起估值)",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "续卡后发放美国境内/加勒比/中美洲主舱同行票（仅付税费），按保守估值 $200 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-delta-reserve",
+      "name": "Delta SkyMiles Reserve",
+      "issuer": "American Express",
+      "keywords": "delta 达美紫卡 头等同行票 sky club",
+      "annualFee": 650,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "达美旗舰卡：每年送 $2,500 MQD 定级起步、15 次 Delta Sky Club 贵宾厅准入与 Centurion Lounge 准入（飞达美时）、里程票 85 折。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "通过 Delta Stays 预付酒店或民宿每年最高报销 $200"
+        },
+        {
+          "title": "Resy 餐厅月度报销",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Resy 合作餐厅每月最高 $20，全年 $240"
+        },
+        {
+          "title": "美国网约车月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国网约车每月最高 $10，全年 $120"
+        },
+        {
+          "title": "达美头等/超经往返同行票 (续卡估值)",
+          "cap": 350,
+          "cadence": "开卡周年",
+          "note": "续卡第 2 年起发放可订头等舱/Comfort+/主舱的往返同行票，按保守估值 $350 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "c1-venture-x",
+      "name": "Capital One Venture X",
+      "issuer": "Capital One",
+      "keywords": "vx c1 负年费 2x兜底 贵宾厅",
+      "annualFee": 395,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 5,
+        "hotels": 10,
+        "other": 2
+      },
+      "notes": "日常万物无脑 2x 兜底，Capital One Travel 订酒店/租车 10x、订机票 5x；主卡含 Capital One Lounge 与 Priority Pass。",
+      "benefits": [
+        {
+          "title": "Capital One Travel 年度旅行报销",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "在 Capital One Travel 预订机票/酒店/租车结账直接抵扣 $300"
+        },
+        {
+          "title": "周年 10,000 里程纪念礼 (保底等值)",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "每个续卡周年赠送 10,000 里程，保底等值 $100 旅行支出"
+        }
+      ]
+    },
+    {
+      "catalogId": "c1-venture",
+      "name": "Capital One Venture",
+      "issuer": "Capital One",
+      "keywords": "c1 venture 2x兜底",
+      "annualFee": 95,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 5,
+        "other": 2
+      },
+      "notes": "$95 年费日常万物无脑 2x 里程卡，Capital One Travel 订酒店/民宿/租车 5x，含最高 $120 Global Entry / TSA PreCheck 报销（每 4 年）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "c1-venture-one",
+      "name": "Capital One VentureOne",
+      "issuer": "Capital One",
+      "keywords": "c1 降级卡 免年费",
+      "annualFee": 0,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1.25,
+        "grocery": 1.25,
+        "flights": 1.25,
+        "hotels": 5,
+        "other": 1.25
+      },
+      "notes": "$0 年费无境外手续费里程抽屉卡：常用于降级保留 C1 里程转点通道；Portal 订酒店/租车 5x，日常 1.25x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "c1-savor",
+      "name": "Capital One Savor",
+      "issuer": "Capital One",
+      "keywords": "savorone 买菜吃饭娱乐3% 免年费",
+      "annualFee": 0,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 1,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "$0 年费买菜吃饭主力卡（原 SavorOne 升级更名）：餐饮、超市买菜、演出娱乐与主流流媒体均 3%；若同持 Venture/VX 可转为 C1 里程（单持返现按 1¢ 计）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-strata-premier",
+      "name": "Citi Strata Premier",
+      "issuer": "Citi",
+      "keywords": "花旗 premier 一卡流 typ",
+      "annualFee": 95,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "五边形均衡一卡流：餐厅、超市、机票、酒店、加油/充电全线 3x，Citi Travel 订酒店/租车 10x，无境外手续费。",
+      "benefits": [
+        {
+          "title": "Citi Travel 满 $500 减 $100 酒店立减",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "每自然年在 CitiTravel.com 单笔订酒店税前满 $500 立减 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "citi-double-cash",
+      "name": "Citi Double Cash",
+      "issuer": "Citi",
+      "keywords": "花旗 dc 2%兜底 免年费 typ",
+      "annualFee": 0,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 2,
+        "other": 2
+      },
+      "notes": "$0 年费无上限万物 2x（刷卡 1% + 还款 1%）；若同持 Strata Premier 可按 1:1 转为高价值航司/酒店积分（单持返现按 1¢ 计，有境外手续费）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-custom-cash",
+      "name": "Citi Custom Cash",
+      "issuer": "Citi",
+      "keywords": "花旗 ccc 自选5% 免年费 typ",
+      "annualFee": 0,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 5,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费单类别 5x 补强卡：每个账单月自动对最高消费的 1 个合格类别（餐饮/超市/加油/指定旅行等，前 $500/月）给 5x，其余 1x（建议专卡专刷单一类别，可在编辑中将非主刷类别调回 1x）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-costco-anywhere",
+      "name": "Costco Anywhere Visa",
+      "issuer": "Citi",
+      "keywords": "好市多 costco 加油5% 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "卡本身 $0 年费（需持有付费 Costco 会员）：Costco 加油 5% / 其他加油与充电 4%（合并前 $7,000/年）、餐饮与旅行 3%、Costco 店网消费 2%，无境外手续费（每年 2 月统一发放年度返现券）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-aadvantage-platinum",
+      "name": "Citi AAdvantage Platinum Select",
+      "issuer": "Citi",
+      "keywords": "aa 美国航空 托运行李",
+      "annualFee": 99,
+      "pointName": "AA",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，当前年费 $99（注：官方已预告 2027-01 起续卡/新申将升级为 $150 年费并新增 $100 机上消费报销与 Walmart+）；含美航境内首件免费托运，美航/餐饮/加油 2x；周年刷满 $20k 送 $125 美航机票券。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-aadvantage-executive",
+      "name": "Citi AAdvantage Executive",
+      "issuer": "Citi",
+      "keywords": "aa 美国航空 admirals club 贵宾厅 inkind lyft",
+      "annualFee": 695,
+      "pointName": "AA",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "2026-08 改版后年费 $695（原 Grubhub 报销已下线）：自带完整 Admirals Club 贵宾厅会员，美航直订机票 4x（满额后可升至 5x），Citi Travel 订租车酒店 10x。",
+      "benefits": [
+        {
+          "title": "AA Vacations 度假套餐半年报销",
+          "cap": 250,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各最高报销 $250（全年 $500），限符合条件的 AA Vacations 套餐"
+        },
+        {
+          "title": "inKind 餐饮半年报销",
+          "cap": 100,
+          "cadence": "每半年",
+          "note": "绑卡至 inKind App 消费，1–6月与7–12月各最高报销 $100（全年 $200）"
+        },
+        {
+          "title": "Lyft 月度打车报销 (满3单触发)",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每个自然月完成 3 笔合格 Lyft 行程后获 $15 报销（全年最高 $180）"
+        },
+        {
+          "title": "Avis / Budget 租车年度报销",
+          "cap": 120,
+          "cadence": "自然年",
+          "note": "直接预付 Avis 或 Budget 租车每自然年最高报销 $120"
+        },
+        {
+          "title": "美航机上与贵宾厅消费年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "美航机上餐食/Wi-Fi 或 Admirals Club 内消费每年最高报销 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-atmos-summit",
+      "name": "Atmos Rewards Summit (Alaska)",
+      "issuer": "Bank of America",
+      "keywords": "alaska airlines hawaiian 阿拉斯加航空 夏威夷航空 高端卡 同行票 贵宾厅 boa",
+      "annualFee": 395,
+      "pointName": "Atmos",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "Alaska 阿拉斯加与夏威夷航空合并计划高端卡：餐饮、全部外币消费及自家航司均 3x；周年送 10,000 定级积分，直订航班延误≥2小时享 $50 即时补偿。",
+      "benefits": [
+        {
+          "title": "25K 全球里程同行抵扣券 (估值)",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "每开卡周年自动发放 25,000 分 Global Companion Award，可抵伙伴里程票，按保守估值 $300 记账"
+        },
+        {
+          "title": "Alaska Lounge 季度贵宾厅券 (2张)",
+          "cap": 100,
+          "cadence": "每季",
+          "note": "每季度发放 2 张阿拉斯加贵宾厅券（全年 8 张），按单季估值 $100 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-atmos-ascent",
+      "name": "Atmos Rewards Ascent (Alaska)",
+      "issuer": "Bank of America",
+      "keywords": "alaska airlines hawaiian 阿拉斯加航空 夏威夷航空 99伴飞票 同行票 boa",
+      "annualFee": 95,
+      "pointName": "Atmos",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "Alaska 阿拉斯加/夏威夷航空主力联名卡：自家机票 3x，加油/充电/流媒体/公交网约车 2x；持卡购票含本人及同单最多 6 人首件免费托运，机上消费 8 折。",
+      "benefits": [
+        {
+          "title": "$99 同行机票券 (需年刷满 $6k 估值)",
+          "cap": 150,
+          "cadence": "开卡周年",
+          "note": "开卡周年内消费满 $6,000 后发放 $99（+税费）同行票，按保守省钱估值 $150 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-customized-cash",
+      "name": "BofA Customized Cash Rewards",
+      "issuer": "Bank of America",
+      "keywords": "boa 123 网购3% 自选3% 免年费 preferred rewards",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典 123 卡：自选 1 个类别享 3%（网购/餐饮/旅行/药店/家居/加油，可在网银每月切换）、超市与批发俱乐部 2%（3%+2% 合并前 $2,500/季）；若有 BofA Preferred Rewards 砖户等级最高再享 +75% 加成（达 5.25%）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "boa-premium-rewards",
+      "name": "BofA Premium Rewards",
+      "issuer": "Bank of America",
+      "keywords": "boa pr 航司杂费100 负年费 preferred rewards",
+      "annualFee": 95,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1.5,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1.5
+      },
+      "notes": "$95 年费但自带 $100 航司杂费报销（等效负年费）：旅行与餐饮 2%、日常万物 1.5%；若享 BofA Platinum Honors (+75%) 则提升至旅行餐饮 3.5% / 万物 2.625%，无境外手续费。",
+      "benefits": [
+        {
+          "title": "航司杂费年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "每自然年自动报销符合条件的美国国内航司选座、行李、贵宾厅等杂费最高 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-premium-rewards-elite",
+      "name": "BofA Premium Rewards Elite",
+      "issuer": "Bank of America",
+      "keywords": "boa pre 高端卡 满血pps 生活报销",
+      "annualFee": 550,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1.5,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1.5
+      },
+      "notes": "BofA 旗舰卡：含最多 4 份满血 Priority Pass Select（含机场餐厅额度）及 BofA Travel Center 积分订机票 8 折（叠加砖户 +75% 后极强）。",
+      "benefits": [
+        {
+          "title": "航司杂费年度报销",
+          "cap": 300,
+          "cadence": "自然年",
+          "note": "每自然年报销符合条件的航司选座、托运、贵宾厅单次票等杂费最高 $300"
+        },
+        {
+          "title": "生活方式日常年度报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "每自然年自动报销网约车、外卖配送、流媒体订阅及健身消费最高 $150"
+        }
+      ]
+    },
+    {
+      "catalogId": "bilt-obsidian",
+      "name": "Bilt Obsidian",
+      "issuer": "Bilt",
+      "keywords": "房租 房贷 bilt 2.0 酒店报销",
+      "annualFee": 95,
+      "pointName": "Bilt",
+      "pointCpp": 1.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "Bilt 中端主力卡：每年在「餐饮 3x」或「超市 3x（前 $25k）」中二选一锁定（导入后可在编辑中将未选类别调为 1x）；旅行 2x；免手续费付房租/房贷按当期日常消费占比享 0.5x–1.25x。",
+      "benefits": [
+        {
+          "title": "Bilt Travel 酒店半年报销",
+          "cap": 50,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $50（全年 $100），须通过 Bilt Travel 预订连住 ≥2 晚"
+        }
+      ]
+    },
+    {
+      "catalogId": "bilt-palladium",
+      "name": "Bilt Palladium",
+      "issuer": "Bilt",
+      "keywords": "房租 房贷 bilt 高端卡 2x万物 pps",
+      "annualFee": 495,
+      "pointName": "Bilt",
+      "pointCpp": 1.7,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 2,
+        "other": 2
+      },
+      "notes": "2026 Bilt 旗舰卡：日常万物无脑 2x Bilt 积分（高价值转点伙伴）、免手续费付房租/房贷攒点、含 Priority Pass 贵宾厅。",
+      "benefits": [
+        {
+          "title": "Bilt Travel 酒店半年报销",
+          "cap": 200,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $200（全年 $400），须通过 Bilt Travel 预订酒店"
+        },
+        {
+          "title": "Bilt Cash 年度抵扣金",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "每年发放 $200 Bilt Cash（有效期 12 个月）"
+        }
+      ]
+    },
+    {
+      "catalogId": "wf-autograph",
+      "name": "Wells Fargo Autograph",
+      "issuer": "Wells Fargo",
+      "keywords": "富国银行 旅行餐饮加油3x 免年费",
+      "annualFee": 0,
+      "pointName": "WF",
+      "pointCpp": 1.3,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$0 年费无境外手续费日常旅行卡：餐饮、机票/酒店旅行、加油/充电、公交地铁、主流流媒体、手机话费全线 3x，附最高 $600 手机损坏保障。",
+      "benefits": []
+    },
+    {
+      "catalogId": "wf-autograph-journey",
+      "name": "Wells Fargo Autograph Journey",
+      "issuer": "Wells Fargo",
+      "keywords": "富国银行 酒店5x 机票4x 直订",
+      "annualFee": 95,
+      "pointName": "WF",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "免绑 Portal 直订利器：全球酒店直订 5x、航司机票直订 4x、其他旅行与餐厅 3x，无境外交易手续费，含手机保险。",
+      "benefits": [
+        {
+          "title": "直订机票满 $50 年度报销",
+          "cap": 50,
+          "cadence": "自然年",
+          "note": "直接购买机票满 $50 自动触发 $50 账单报销（等效年费仅 $45）"
+        }
+      ]
+    },
+    {
+      "catalogId": "usbank-altitude-connect",
+      "name": "U.S. Bank Altitude Connect",
+      "issuer": "U.S. Bank",
+      "keywords": "usb 免年费 pps 旅行加油4x",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 4,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "$0 年费良心旅行卡（已永久免除原 $95 年费）：旅行与加油/充电（前 $1,000/季）享 4x，餐饮/超市/流媒体 2x；罕见赠送每年 4 次免费 Priority Pass 贵宾厅与 Global Entry/TSA 报销。",
+      "benefits": []
+    },
+    {
+      "catalogId": "discover-it-cash-back",
+      "name": "Discover it Cash Back",
+      "issuer": "Discover",
+      "keywords": "发现卡 季度5% 入门神卡 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典入门卡：每季度轮换类别 5% 返现（需手动激活，前 $1,500 消费，常含超市/餐厅/Amazon/数字钱包），首年双倍返现 Match，无境外手续费。",
+      "benefits": []
+    }
+  ]
+}

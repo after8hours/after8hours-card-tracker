@@ -1,0 +1,17 @@
+# macOS / OS metadata
+.DS_Store
+Thumbs.db
+
+# Personal card lists & exported JSON backups (never commit personal data)
+my-cards*
+*personal-cards*
+*.backup.json
+card-tracker-backup*.json
+*.local.*
+
+# Environment & build artifacts
+.env
+.env.*
+node_modules/
+dist/
+build/

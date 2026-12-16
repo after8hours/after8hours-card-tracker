@@ -1,0 +1,4737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>个人信用卡福利管家 · 开箱即用版</title>
+  <style>
+    :root {
+      --bg-outer: #EFECE4;
+      --bg-app: #F8F6F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE6;
+      --ink: #1C1B18;
+      --ink-secondary: #5E5B52;
+      --ink-muted: #8C887E;
+      --border: #E6E1D6;
+      --accent: #1F2421;
+      --accent-gold: #F5C842;
+      --accent-gold-soft: #FDF5D7;
+      --danger: #D63629;
+      --danger-bg: #FDECEB;
+      --danger-border: #F6C1BC;
+      --ok: #1E7A46;
+      --ok-bg: #E8F6EE;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-outer);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      box-shadow: 0 0 36px rgba(28, 27, 24, 0.08);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 246, 241, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 13px 15px 11px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6.5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .btn-gold {
+      background: var(--accent-gold);
+      color: var(--ink);
+      border-color: #DFB126;
+    }
+
+    .btn-danger-ghost {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 8px;
+    }
+
+    /* Dynamic Holder Filter Bar + Gear Button */
+    .holder-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .single-holder-strip {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .segmented {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      gap: 3px;
+      overflow-x: auto;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .segmented::-webkit-scrollbar {
+      display: none;
+    }
+
+    .seg-btn {
+      flex: 1 0 auto;
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      padding: 5.5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    }
+
+    .gear-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5.5px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .app-main {
+      flex: 1;
+      padding: 13px 15px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    #tabContainer {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .storage-banner {
+      background: var(--accent-gold-soft);
+      border: 1px solid #EBD47A;
+      color: #6B5300;
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      display: none;
+    }
+
+    /* Quick-Start Empty State (Cards Tab Only) */
+    .empty-hero {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      box-shadow: 0 4px 18px rgba(28, 27, 24, 0.04);
+    }
+
+    .empty-hero-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--accent-gold-soft);
+      border: 1.5px solid #ECD576;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .empty-hero h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .empty-hero p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+      max-width: 340px;
+    }
+
+    .empty-cta-primary {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border-radius: 12px;
+      margin-top: 2px;
+    }
+
+    .empty-cta-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .empty-cta-row .btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    /* Minimal Empty Redirect for Secondary Tabs (Fees / Benefits / Swipe) */
+    .secondary-empty {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Demo Mode Banner (Cards Tab Only) */
+    .demo-banner {
+      background: linear-gradient(135deg, #FFF8DC 0%, #FDF2C4 100%);
+      border: 1.5px solid #E5C349;
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .demo-banner-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .demo-banner-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #4A3800;
+    }
+
+    .demo-banner-sub {
+      font-size: 11.5px;
+      color: #6E5608;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    /* Wallet Action Strip */
+    .wallet-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .wallet-toolbar-left {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 13px;
+      min-width: 0;
+    }
+
+    .metric-card--dark {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .metric-card--dark .metric-label {
+      color: #BDB9AE;
+    }
+
+    .metric-val {
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-note {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .metric-card--dark .metric-note {
+      color: var(--accent-gold);
+    }
+
+    /* Urgent Banner */
+    .urgent-callout {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .urgent-callout strong {
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .urgent-callout span {
+      font-size: 12px;
+      color: #8A2219;
+      font-weight: 600;
+    }
+
+    /* Group Headings & Cards */
+    .group-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 5px 2px 1px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-box--urgent {
+      border: 1.5px solid var(--danger);
+      background: #FFFDFD;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .card-btn-group {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+    }
+
+    .pill--urgent {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .pill--done {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .pill--gold {
+      background: var(--accent-gold-soft);
+      color: #7A5C00;
+      border: 1px solid #EBD47A;
+    }
+
+    /* 4 Dynamic Holder Color Themes (Placed AFTER .pill & .btn for guaranteed cascade) */
+    .pill.pill--h-green { background: #E7F4EC; color: #1A6840; }
+    .btn.btn-h-green { background: #E7F4EC; color: #1A6840; border-color: #BDE2CB; }
+    .btn.btn-h-green-active { background: #1A6840; color: #FFFFFF; border-color: #1A6840; }
+    .dot-h-green { background: #1A6840; }
+
+    .pill.pill--h-amber { background: #FEF2D6; color: #8A5300; }
+    .btn.btn-h-amber { background: #FEF2D6; color: #8A5300; border-color: #F2D388; }
+    .btn.btn-h-amber-active { background: #B86E00; color: #FFFFFF; border-color: #B86E00; }
+    .dot-h-amber { background: #D98200; }
+
+    .pill.pill--h-blue { background: #E8EEF9; color: #1E428A; }
+    .btn.btn-h-blue { background: #E8EEF9; color: #1E428A; border-color: #C5D6F5; }
+    .btn.btn-h-blue-active { background: #1E428A; color: #FFFFFF; border-color: #1E428A; }
+    .dot-h-blue { background: #1E428A; }
+
+    .pill.pill--h-purple { background: #F1EAF9; color: #5D2B90; }
+    .btn.btn-h-purple { background: #F1EAF9; color: #5D2B90; border-color: #D8C5F0; }
+    .btn.btn-h-purple-active { background: #5D2B90; color: #FFFFFF; border-color: #5D2B90; }
+    .dot-h-purple { background: #5D2B90; }
+
+    .mult-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mult-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #F7F5EE;
+      border: 1px solid #EAE5D9;
+      padding: 3px 8px;
+      border-radius: 7px;
+      color: var(--ink);
+    }
+
+    .mult-chip b {
+      color: #966B00;
+      font-weight: 800;
+    }
+
+    .subtle-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ink);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .progress-fill--urgent {
+      background: var(--danger);
+    }
+
+    .progress-fill--done {
+      background: var(--ok);
+    }
+
+    .benefit-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 3px;
+    }
+
+    /* Filter Chips */
+    .chip-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Annual Fee Timeline */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .month-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .month-row--empty {
+      background: transparent;
+      border-style: dashed;
+      padding: 7px 13px;
+      opacity: 0.68;
+    }
+
+    .month-badge {
+      min-width: 44px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+    }
+
+    .month-row--active .month-badge {
+      background: var(--accent-gold);
+      color: var(--ink);
+    }
+
+    .month-cards {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .month-card-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    /* Search Input */
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 9.5px 34px 9.5px 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--ink);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .rank-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-app);
+    }
+
+    .rank-item--top {
+      background: var(--accent-gold-soft);
+      border: 1px solid #ECD67B;
+    }
+
+    /* Backup & Wallet Settings Card (Rendered ONLY in Cards Tab) */
+    .backup-card {
+      margin-top: 4px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .backup-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .backup-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .footnote {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 4px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      position: relative;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--ink);
+      background: var(--surface-soft);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 22px);
+      background: var(--danger);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 18, 0.5);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop--top {
+      z-index: 78;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 89vh;
+      background: var(--surface);
+      border-radius: 22px 22px 0 0;
+      padding: 16px 16px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-sheet--catalog {
+      padding: 0;
+      overflow: hidden;
+      height: 90vh;
+    }
+
+    .catalog-top {
+      padding: 14px 15px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .catalog-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 11px 15px;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .catalog-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .catalog-item--picked {
+      border: 2px solid var(--ink);
+      background: #FFFDF5;
+      box-shadow: 0 2px 10px rgba(28, 27, 24, 0.06);
+    }
+
+    .catalog-pick-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .pick-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .step-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sticky Selected Cards Tray inside Catalog Modal */
+    .selected-tray {
+      background: #FAF6E8;
+      border-top: 1px solid #E5D7A3;
+      padding: 8px 15px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .selected-tray-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5C4700;
+    }
+
+    .selected-tray-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .selected-tray-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .picked-chip {
+      border: 1px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .picked-chip-x {
+      color: var(--danger);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .catalog-footer {
+      padding: 10px 15px calc(13px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .catalog-check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .catalog-check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-header h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .holder-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .color-cycle-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--ink);
+    }
+
+    .benefit-edit-row {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 95;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <div class="brand-title">💳 信用卡福利管家</div>
+          <div class="brand-sub" id="storageStatusText">本地自动保存 · 不连银行零卡号</div>
+        </div>
+        <div class="header-actions" id="headerCardActions">
+          <button class="btn btn-gold" id="btnOpenCatalog" type="button">📚 美卡库选卡</button>
+          <button class="btn" id="btnAddCard" type="button">+ 自定义</button>
+        </div>
+      </div>
+      <div class="holder-bar-row" id="holderBarRow">
+        <div id="holderBarMount" style="flex:1;min-width:0;display:flex;"></div>
+        <button class="gear-btn" id="btnManageHolders" type="button" title="自定义持卡人或卡包分组">⚙️ 持卡人</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div class="storage-banner" id="storageBanner">
+        当前运行在受限沙盒环境，记录暂存于内存；关闭前请切到「卡片」页点击「导出 JSON 备份」保存数据。
+      </div>
+
+      <div class="demo-banner" id="demoBanner" style="display:none;">
+        <div class="demo-banner-body" id="demoBannerOpen">
+          <div class="demo-banner-title">⚡ 当前为体验示例卡（4 张）— 点此换成你自己的卡包</div>
+          <div class="demo-banner-sub">也可随时点右侧「清空示例」回到空白状态 →</div>
+        </div>
+        <button class="btn btn-sm btn-danger-ghost" id="btnExitDemoNow" type="button">清空示例</button>
+      </div>
+
+      <div id="tabContainer"></div>
+      <input type="file" id="fileImportInput" accept="application/json,.json" style="display:none" />
+    </main>
+
+    <nav class="bottom-nav" aria-label="底部主导航">
+      <button class="nav-btn active" data-tab="cards" type="button">
+        <span class="nav-icon">🗂️</span>
+        <span>卡片</span>
+      </button>
+      <button class="nav-btn" data-tab="fees" type="button">
+        <span class="nav-icon">📅</span>
+        <span>年费</span>
+      </button>
+      <button class="nav-btn" data-tab="benefits" type="button">
+        <span class="nav-icon">🎁</span>
+        <span>福利</span>
+        <span class="nav-badge" id="urgentNavBadge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" data-tab="swipe" type="button">
+        <span class="nav-icon">⚡</span>
+        <span>刷哪张</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 1-Click US Card Catalog Picker Modal -->
+  <div class="modal-backdrop" id="catalogModal">
+    <div class="modal-sheet modal-sheet--catalog" role="dialog" aria-modal="true" aria-labelledby="catalogModalTitle">
+      <div class="catalog-top">
+        <div class="modal-header">
+          <div>
+            <h3 id="catalogModalTitle">📚 从 50 张热门美卡库选卡</h3>
+            <div style="font-size:11px;color:var(--ink-muted);margin-top:1px;">
+              点按钮选中，再点一次取消；双持点「+1」 ·
+              <button id="btnCatalogEditHolders" type="button" style="border:none;background:none;color:#1E428A;font-weight:800;font-size:11px;cursor:pointer;text-decoration:underline;">⚙️ 添加/改名持卡人</button>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="btnCloseCatalogModal" type="button">关闭</button>
+        </div>
+        <div class="search-box">
+          <input class="search-input" id="catalogSearchInput" type="text" placeholder="搜卡名、银行或福利：Alaska、CSP、UA、Aspire、Bilt、免年费…" />
+          <button class="search-clear" id="btnClearCatalogSearch" type="button">✕</button>
+        </div>
+        <div class="chip-bar" id="catalogIssuerChips"></div>
+      </div>
+
+      <div class="catalog-list" id="catalogListContainer"></div>
+
+      <!-- Sticky Selected Cards Deselect Chip Bar -->
+      <div class="selected-tray" id="selectedTray">
+        <div class="selected-tray-head">
+          <span id="selectedTrayLabel">已选 (0 张) · 点标签 ✕ 可随时取消</span>
+          <button class="btn btn-sm btn-danger-ghost" id="btnClearCatalogPicks" type="button" style="padding:2px 8px;font-size:11px;">清空已选</button>
+        </div>
+        <div class="selected-tray-chips" id="selectedTrayChips"></div>
+      </div>
+
+      <div class="catalog-footer">
+        <div class="catalog-check-row" id="clearExistingRow" style="display:none;">
+          <label>
+            <input type="checkbox" id="chkClearExisting" />
+            <span id="chkClearExistingText">清空现有卡片后再导入</span>
+          </label>
+        </div>
+        <button class="btn btn-primary" id="btnConfirmCatalogImport" type="button" style="width:100%;padding:11px;font-size:14px;" disabled>
+          请先勾选你的卡片（已选 0 张）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Holders Modal (⚙️ 自定义持卡人 / 分组) -->
+  <div class="modal-backdrop modal-backdrop--top" id="holdersModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="holdersModalTitle">
+      <div class="modal-header">
+        <h3 id="holdersModalTitle">⚙️ 自定义持卡人 / 卡包分组</h3>
+        <button class="btn btn-sm" id="btnCloseHoldersModal" type="button">关闭</button>
+      </div>
+      <div style="font-size:12px;color:#6E5608;background:var(--accent-gold-soft);border:1px solid #EBD47A;padding:8px 11px;border-radius:10px;line-height:1.45;">
+        💡 <b>提示</b>：单人用保持 1 个即可；管理双人/家庭或区分「个人卡 / 商业卡」可点下方添加。如常截图分享，建议用代称（如 <b>P1 / P2</b>、<b>我 / 配偶</b>、<b>爸妈</b>），别填真名。
+      </div>
+      <div id="holdersEditList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div>
+        <button class="btn btn-sm" id="btnAddHolderRow" type="button">+ 添加持卡人 / 分组</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn" style="flex:1;padding:10px;" id="btnCancelHoldersModal" type="button">取消</button>
+        <button class="btn btn-primary" style="flex:1;padding:10px;" id="btnSaveHoldersModal" type="button">保存标签设置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Clear All Modal -->
+  <div class="modal-backdrop modal-backdrop--top" id="confirmClearModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="confirmClearTitle">
+      <div class="modal-header">
+        <h3 id="confirmClearTitle">🗑️ 确认清空全部卡片？</h3>
+        <button class="btn btn-sm" id="btnCancelClearAll" type="button">取消</button>
+      </div>
+      <div style="font-size:13px;color:var(--ink-secondary);line-height:1.5;">
+        清空后将回到 0 张卡的初始状态（如有需要可先点「导出 JSON 备份」）。确定清空当前全部卡片吗？
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn" style="flex:1;padding:10px;" id="btnCancelClearAll2" type="button">保留卡片</button>
+        <button class="btn btn-danger-solid" style="flex:1;padding:10px;" id="btnConfirmClearAll" type="button">确认清空全部</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Log Usage Modal (+记一笔) -->
+  <div class="modal-backdrop" id="logModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+      <div class="modal-header">
+        <h3 id="logModalTitle">+ 记一笔福利使用</h3>
+        <button class="btn btn-sm" id="btnCloseLogModal" type="button">关闭</button>
+      </div>
+      <div id="logModalDesc" style="font-size:13px;color:var(--ink-secondary);"></div>
+      <div class="form-group">
+        <label class="form-label" for="logAmountInput">本次使用金额 ($)</label>
+        <input class="form-input" id="logAmountInput" type="number" step="0.01" min="0.01" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;" id="logQuickBtns"></div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn btn-primary" style="flex:1;padding:10px;" id="btnConfirmLog" type="button">确认记账</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Custom Card Modal -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle">
+      <div class="modal-header">
+        <h3 id="cardModalTitle">新增自定义卡片</h3>
+        <button class="btn btn-sm" id="btnCloseCardModal" type="button">关闭</button>
+      </div>
+      <div style="font-size:11.5px;color:var(--danger);background:var(--danger-bg);padding:7px 10px;border-radius:8px;font-weight:600;">
+        安全提醒：只填公开卡名与福利，切勿输入卡号、4 位卡尾号或真实姓名。
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fCardName">卡片名称</label>
+          <input class="form-input" id="fCardName" type="text" placeholder="如 Chase Sapphire Preferred" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fIssuer">发卡行</label>
+          <input class="form-input" id="fIssuer" type="text" placeholder="如 Chase / Amex" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fHolder">持卡人 / 分组标签</label>
+          <select class="form-select" id="fHolder"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fAnnualFee">年费金额 ($)</label>
+          <input class="form-input" id="fAnnualFee" type="number" min="0" step="1" placeholder="95" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="fFeeMonth">扣年费月份</label>
+          <select class="form-select" id="fFeeMonth">
+            <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+            <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+            <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+            <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fAnnivDay">周年重置日 (1-28)</label>
+          <input class="form-input" id="fAnnivDay" type="number" min="1" max="28" value="15" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <span class="form-label">核心场景返点倍率 (x)</span>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
+          <div><small style="font-size:10.5px;color:var(--ink-muted)">餐饮</small><input class="form-input" id="mDining" type="number" min="1" step="0.25" value="1" /></div>
+          <div><small style="font-size:10.5px;color:var(--ink-muted)">超市</small><input class="form-input" id="mGrocery" type="number" min="1" step="0.25" value="1" /></div>
+          <div><small style="font-size:10.5px;color:var(--ink-muted)">机票</small><input class="form-input" id="mFlights" type="number" min="1" step="0.25" value="1" /></div>
+          <div><small style="font-size:10.5px;color:var(--ink-muted)">酒店</small><input class="form-input" id="mHotels" type="number" min="1" step="0.25" value="1" /></div>
+          <div><small style="font-size:10.5px;color:var(--ink-muted)">兜底</small><input class="form-input" id="mOther" type="number" min="1" step="0.25" value="1" /></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="form-label">报销与周期福利项（可选）</span>
+          <button class="btn btn-sm" id="btnAddBenefitRow" type="button">+ 添加福利项</button>
+        </div>
+        <div id="benefitRowsContainer" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;"></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <button class="btn btn-danger-ghost" id="btnDeleteCard" type="button" style="display:none;">删除卡片</button>
+        <button class="btn btn-primary" id="btnSaveCard" type="button" style="flex:1;padding:10px;">保存卡片</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Inline Offline-First 50-Card US Credit Card Catalog */
+      var CARDS_CATALOG = {
+  "schema_version": 1,
+  "verified_at": "2026-12",
+  "disclaimer": "本公开卡库参数基于 2026-12 各发卡行官网公开条款整理，仅供个人记账防漏参考。部分报销需提前在网银 Enrollment 激活或满足消费门槛；实际年费、福利细则与老用户续卡过渡时间请以发卡行最新持卡人协议为准。",
+  "cards": [
+    {
+      "catalogId": "chase-sapphire-preferred",
+      "name": "Chase Sapphire Preferred",
+      "issuer": "Chase",
+      "keywords": "csp 蓝宝石 个人卡 ur",
+      "annualFee": 95,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "线上买菜 3x（不含 Target/Walmart/批发商），Chase Travel 旅行 5x，开卡周年享 10% 消费积分加成。",
+      "benefits": [
+        {
+          "title": "Chase Travel 年度酒店报销",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "通过 Chase Travel 预订酒店每开卡周年最高报销 $100"
+        },
+        {
+          "title": "DoorDash 非餐厅每月券",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需激活 DashPass，适用于便利店/杂货非餐厅订单（有效期至 2029）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-sapphire-reserve",
+      "name": "Chase Sapphire Reserve",
+      "issuer": "Chase",
+      "keywords": "csr 蓝宝石高端 贵宾厅 ur",
+      "annualFee": 795,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "2025–2026 改版后年费 $795：Chase Travel 8x，航司与酒店直订 4x，全球餐饮 3x；含 Sapphire Lounge 与 Priority Pass。",
+      "benefits": [
+        {
+          "title": "年度通用旅行报销",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "任意旅行类别消费自动抵扣"
+        },
+        {
+          "title": "The Edit 精选酒店年度报销",
+          "cap": 500,
+          "cadence": "自然年",
+          "note": "Chase Travel 旗下 The Edit 预付连住≥2晚，单次最高抵 $250，全年最高 $500"
+        },
+        {
+          "title": "Exclusive Tables 餐饮半年报销",
+          "cap": 150,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $150（全年 $300），限指定合作餐厅"
+        },
+        {
+          "title": "StubHub / viagogo 演出票半年报销",
+          "cap": 150,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $150（全年 $300）"
+        },
+        {
+          "title": "DoorDash 月度优惠券包",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "激活 DashPass 后含 $5 餐厅券 + 两张 $10 非餐厅杂货券"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-freedom-flex",
+      "name": "Chase Freedom Flex",
+      "issuer": "Chase",
+      "keywords": "cff 季度5% 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费：每季度轮换类别 5x（需手动激活，前 $1,500 消费），餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转点。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-freedom-classic",
+      "name": "Chase Freedom (Classic Visa)",
+      "issuer": "Chase",
+      "keywords": "cf 老版freedom visa 季度5% costco 免年费",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典转卡版 Visa：每季度轮换类别 5x（需手动激活，前 $1,500 消费，批发俱乐部季度可刷 Costco），其余 1x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-freedom-unlimited",
+      "name": "Chase Freedom Unlimited",
+      "issuer": "Chase",
+      "keywords": "cfu 1.5x 兜底 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1.5,
+        "flights": 1.5,
+        "hotels": 1.5,
+        "other": 1.5
+      },
+      "notes": "$0 年费日常兜底卡：万物 1.5x，餐饮与药店 3x，Chase Travel 5x；配合 CSP/CSR 可转为 UR 积分。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-prime-visa",
+      "name": "Prime Visa (Amazon)",
+      "issuer": "Chase",
+      "keywords": "amazon 亚马逊 whole foods 全食超市 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 5,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "卡本身 $0 年费（需持有效 Amazon Prime 会员享 5%）：Amazon、Amazon Fresh、Whole Foods 全食超市与 Chase Travel 5%，餐饮/加油/通勤 2%，无境外手续费。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-world-of-hyatt",
+      "name": "World of Hyatt",
+      "issuer": "Chase",
+      "keywords": "hyatt 凯悦 免房券 酒店卡",
+      "annualFee": 95,
+      "pointName": "Hyatt",
+      "pointCpp": 1.8,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "凯悦神卡：每年自动送 5 个定级房晚与 Discoverist 会籍；凯悦旗下消费 4x，餐饮/航司直订机票/公交通勤/健身房 2x；自然年刷满 $15,000 再送 1 张 Cat 1–4 免房券。",
+      "benefits": [
+        {
+          "title": "凯悦 Cat 1–4 年度免房券 (1晚估值)",
+          "cap": 180,
+          "cadence": "开卡周年",
+          "note": "续卡交年费后发放 1 张 Category 1–4 标准免房券，按保守估值 $180 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-marriott-bold",
+      "name": "Marriott Bonvoy Bold",
+      "issuer": "Chase",
+      "keywords": "marriott 万豪 抽屉卡 免年费",
+      "annualFee": 0,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 1,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$0 年费万豪抽屉卡：每年自动获赠 5 个万豪定级房晚（Elite Night Credits）与银卡会籍；万豪住店 3x，买菜/网约车/外卖 2x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-marriott-boundless",
+      "name": "Marriott Bonvoy Boundless",
+      "issuer": "Chase",
+      "keywords": "marriott 万豪 35k 免房券",
+      "annualFee": 95,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 1,
+        "hotels": 6,
+        "other": 2
+      },
+      "notes": "每年自动获赠 15 个万豪定级房晚；万豪酒店 6x，餐饮/超市/加油合并前 $6,000 享 3x。",
+      "benefits": [
+        {
+          "title": "万豪 35K 年度免房券 (1晚估值)",
+          "cap": 180,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放 1 张 35,000 分免房券（可自补最高 15,000 分），按保守估值 $180 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-ihg-premier",
+      "name": "IHG One Rewards Premier",
+      "issuer": "Chase",
+      "keywords": "ihg 洲际 假日酒店 免房券",
+      "annualFee": 150,
+      "pointName": "IHG",
+      "pointCpp": 0.5,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 3,
+        "flights": 5,
+        "hotels": 10,
+        "other": 3
+      },
+      "notes": "改版后新申请年费 $150（老持卡人 2027 续卡起过渡）；自带 IHG 白金会籍与积分房住三送一（第 4 晚免费）。",
+      "benefits": [
+        {
+          "title": "IHG 50K 年度免房券 (1晚估值)",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放最高 50,000 分免房券（可自补积分升级），按保守估值 $200 记账"
+        },
+        {
+          "title": "IHG 住店餐饮季度抵扣券",
+          "cap": 25,
+          "cadence": "每季",
+          "note": "每季度 1 张 $25 IHG 酒店内餐饮券，全年共 $100"
+        },
+        {
+          "title": "直订机票满额年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "航司直订机票满 $250 返 $100（活动期至 2027-12-31，请以账户条款为准）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-explorer",
+      "name": "United Explorer",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 航空卡 托运行李",
+      "annualFee": 150,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "首年通常免年费，改版后次年起 $150；含本人及同行 1 人首件免费托运、每年 2 张 United Club 单次券；美联航/餐饮/酒店直订 2x。",
+      "benefits": [
+        {
+          "title": "United Hotels 预付酒店周年报销",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "前两笔 United Hotels 预付预订各返最高 $50，每开卡周年共 $100"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 5,
+          "cadence": "每月",
+          "note": "每年需在账户 opt-in 激活，每月网约车最高返 $5（全年 $60）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "每月最高 $10 Instacart 抵扣额度（全年共 $120）"
+        },
+        {
+          "title": "Avis / Budget 租车年度报销",
+          "cap": 50,
+          "cadence": "开卡周年",
+          "note": "符合条件的 Avis/Budget 租车消费最高获 $50 TravelBank/报销"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-quest",
+      "name": "United Quest",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 中高端 travelbank",
+      "annualFee": 350,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "改版后年费 $350：美联航消费 3x、其他旅行与餐饮 2x；含本人及同行 1 人前两件免费托运行李与每年 1,000 PQP 定级加分。",
+      "benefits": [
+        {
+          "title": "United TravelBank 周年机票金",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "每开卡周年自动发放 $200 美联航 TravelBank 余额"
+        },
+        {
+          "title": "Renowned Hotels 酒店周年报销",
+          "cap": 150,
+          "cadence": "开卡周年",
+          "note": "通过指定精选酒店渠道预付预订每年最高报销 $150"
+        },
+        {
+          "title": "10,000 里程换票抵扣券 (估值)",
+          "cap": 120,
+          "cadence": "开卡周年",
+          "note": "续卡周年发放 10,000 里程奖励票抵扣额度，按保守估值 $120 记账"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 8,
+          "cadence": "每月",
+          "note": "需 opt-in 激活，平月 $8、12月 $12（全年最高 $100）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每月合计最高 $15 Instacart 抵扣（全年共 $180）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-united-club",
+      "name": "United Club",
+      "issuer": "Chase",
+      "keywords": "ua 美联航 无限贵宾厅",
+      "annualFee": 695,
+      "pointName": "UA",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "改版后年费 $695：自带完整 United Club 会员（单独买价值 $750+）、两件免费托运行李、Premier Access 及每年 1,500 PQP 定级起步。",
+      "benefits": [
+        {
+          "title": "Renowned Hotels 酒店周年报销",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "通过指定精选酒店渠道预付预订每年最高报销 $200"
+        },
+        {
+          "title": "网约车月度报销 (需激活)",
+          "cap": 12,
+          "cadence": "每月",
+          "note": "需 opt-in 激活，平月 $12、12月 $18（全年最高 $150）"
+        },
+        {
+          "title": "Instacart 月度生鲜抵扣",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "每月合计最高 $20 Instacart 抵扣（全年共 $240）"
+        },
+        {
+          "title": "Avis / Budget 租车年度奖励",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "符合条件的 Avis/Budget 租车最高返 $100 TravelBank"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-southwest-priority",
+      "name": "Southwest Rapid Rewards Priority",
+      "issuer": "Chase",
+      "keywords": "sw 西南航空 选座 同行票",
+      "annualFee": 229,
+      "pointName": "SW",
+      "pointCpp": 1.3,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "选座制改版后年费 $229（原 $75 报销与 4 次登机升舱已随新座位制取消）：含购票免费选 Preferred 座位、起飞前 48 小时免费升 Extra Legroom、首件免费托运、西南机票 4x、餐饮加油 2x。",
+      "benefits": [
+        {
+          "title": "周年 7,500 西南积分纪念礼 (等值)",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "每年续卡周年自动发放 7,500 点西南航空积分（等值约 $100 机票）"
+        }
+      ]
+    },
+    {
+      "catalogId": "chase-ink-cash",
+      "name": "Chase Ink Business Cash",
+      "issuer": "Chase",
+      "keywords": "cic 商业卡 办公店 话费网费 5x 免年费 ur",
+      "annualFee": 0,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费商业神卡：办公用品店（Staples/Office Depot 买礼卡）与网费/有线电视/手机话费享 5x（前 $25,000/年），餐饮与加油站 2x；配合 CSP/CSR/CIP 可转 UR。",
+      "benefits": []
+    },
+    {
+      "catalogId": "chase-ink-preferred",
+      "name": "Chase Ink Business Preferred",
+      "issuer": "Chase",
+      "keywords": "cip 商业卡 旅行3x 转点卡 ur",
+      "annualFee": 95,
+      "pointName": "UR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$95 商业转点主卡：广泛旅行（机票/酒店/租车/过路费/打车）、快递邮寄、网费话费、广告投放合并前 $150,000 享 3x UR，自带最高 $1,000 手机保险。",
+      "benefits": []
+    },
+    {
+      "catalogId": "amex-gold",
+      "name": "Amex Gold",
+      "issuer": "American Express",
+      "keywords": "金卡 买菜吃饭4x mr",
+      "annualFee": 325,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 4,
+        "grocery": 4,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "全球餐厅 4x（前 $50,000/年）、美国超市买菜 4x（前 $25,000/年）、航司直订机票 3x。",
+      "benefits": [
+        {
+          "title": "Uber / Uber Eats 月度金",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "绑卡至 Uber 账户每月自动到账 $10，月底清零"
+        },
+        {
+          "title": "指定餐饮月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；适用于 Grubhub、Five Guys、Cheesecake Factory 等"
+        },
+        {
+          "title": "Resy 餐厅半年报销",
+          "cap": 50,
+          "cadence": "每半年",
+          "note": "需先 Enrollment；1–6月与7–12月各 $50，限美国 Resy 合作餐厅"
+        },
+        {
+          "title": "Dunkin' 月度咖啡报销",
+          "cap": 7,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Dunkin' 消费或充值每月最高 $7"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-platinum",
+      "name": "Amex Platinum",
+      "issuer": "American Express",
+      "keywords": "个人白金卡 贵宾厅 fhr lululemon resy mr",
+      "annualFee": 895,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 5,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "2025末–2026 改版后年费 $895（原 Saks 报销已于 2026 年中下线）：航司直订机票 5x，Amex Travel 预付酒店 5x，含 Centurion 等全球贵宾厅。",
+      "benefits": [
+        {
+          "title": "FHR / THC 预付酒店半年报销",
+          "cap": 300,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $300（全年 $600），限 Amex Travel 预付 FHR 或连住≥2晚 THC"
+        },
+        {
+          "title": "Resy 餐厅季度报销",
+          "cap": 100,
+          "cadence": "每季",
+          "note": "需先 Enrollment；每季度 $100，全年共 $400"
+        },
+        {
+          "title": "Lululemon 季度报销",
+          "cap": 75,
+          "cadence": "每季",
+          "note": "需先 Enrollment；每季度 $75，全年共 $300"
+        },
+        {
+          "title": "数字娱乐流媒体月度报销",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "需先 Enrollment；适用于 YouTube Premium、Disney+、Hulu、NYT、WSJ 等"
+        },
+        {
+          "title": "Uber Cash 月度出行外卖金",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每月 $15（12月共 $35，全年 $200）；另含最高 $120/年 Uber One 会员年费报销"
+        },
+        {
+          "title": "航司杂费年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "需指定 1 家美国航司，报销选座、行李等杂费"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 机场快速安检会员费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-green",
+      "name": "Amex Green (Classic Green)",
+      "issuer": "American Express",
+      "keywords": "绿卡 通勤旅行3x clear mr",
+      "annualFee": 150,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "广泛旅行（机票/酒店/OTA/游轮）、公共交通通勤（地铁/网约车/过路费）与全球餐厅全线 3x MR（注：原 LoungeBuddy 报销已下线）。",
+      "benefits": [
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 机场快速安检个人年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-blue-cash-preferred",
+      "name": "Amex Blue Cash Preferred",
+      "issuer": "American Express",
+      "keywords": "bcp 买菜6% 流媒体6% disney 返现",
+      "annualFee": 95,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 6,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，次年起 $95：美国超市买菜 6% 返现（前 $6,000/自然年）、美国主流流媒体订阅 6%、加油与公共交通/打车 3%。",
+      "benefits": [
+        {
+          "title": "Disney Bundle 流媒体月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；订阅符合条件的 Disney+ / Hulu / ESPN+ 套餐每月返 $10（全年 $120）"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-business-gold",
+      "name": "Amex Business Gold",
+      "issuer": "American Express",
+      "keywords": "商业金卡 biz gold grubhub walmart+ mr",
+      "annualFee": 375,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 4,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "商业金卡：每月自动识别前 2 大合格商业消费类别（含餐厅、加油、广告、软件电子设备、话费等，合并前 $150k/年）给 4x MR；Amex Travel 订机票酒店 3x。",
+      "benefits": [
+        {
+          "title": "Grubhub / 办公店 / UPS 月度报销",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Grubhub、办公用品店或 FedEx/UPS 消费每月最高返 $20（全年 $240）"
+        },
+        {
+          "title": "Walmart+ 月度会员费报销",
+          "cap": 13,
+          "cadence": "每月",
+          "note": "全额报销 Walmart+ 按月付费会员月费（约 $12.95+税）"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-business-platinum",
+      "name": "Amex Business Platinum",
+      "issuer": "American Express",
+      "keywords": "商业白金卡 biz plat fhr dell 话费 hilton mr",
+      "annualFee": 895,
+      "pointName": "MR",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 5,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "改版后年费 $895：Amex Travel 订机票与预付酒店 5x，大额单笔 ≥$5,000 或指定商业类别 2x；另含 Indeed ($90/季) 与 Adobe (满$600返$250) 等企业软件报销。",
+      "benefits": [
+        {
+          "title": "FHR / THC 预付酒店半年报销",
+          "cap": 300,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $300（全年 $600），限 Amex Travel 预付 FHR 或连住≥2晚 THC"
+        },
+        {
+          "title": "希尔顿酒店季度商业报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "需先 Enrollment/注册希尔顿商业计划，每季度在希尔顿消费最高报销 $50（全年 $200）"
+        },
+        {
+          "title": "美国手机话费月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；直接付美国运营商无线话费每月返 $10（全年 $120）并触发手机保险"
+        },
+        {
+          "title": "Dell 美国官网年度基础报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "需先 Enrollment；Dell 美国消费基础报销 $150/年"
+        },
+        {
+          "title": "航司杂费年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "需指定 1 家美国航司，报销选座、行李等杂费"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 会员年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-marriott-brilliant",
+      "name": "Marriott Bonvoy Brilliant",
+      "issuer": "American Express",
+      "keywords": "marriott 万豪大聪明 白金会籍 85k免房券",
+      "annualFee": 650,
+      "pointName": "Marriott",
+      "pointCpp": 0.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 6,
+        "other": 2
+      },
+      "notes": "万豪旗舰卡（俗称大聪明）：持卡即送万豪白金（Platinum）会籍（享双人早餐与酒廊）+ 每年 25 个定级房晚 + Priority Pass。",
+      "benefits": [
+        {
+          "title": "全球餐饮月度报销",
+          "cap": 25,
+          "cadence": "每月",
+          "note": "全球任意餐厅消费每月自动报销最高 $25（全年 $300，月初重置）"
+        },
+        {
+          "title": "万豪 85K 年度免房券 (1晚估值)",
+          "cap": 350,
+          "cadence": "开卡周年",
+          "note": "续卡周年后发放最高 85,000 分免房券（可自补 15k 分），按保守估值 $350 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-aspire",
+      "name": "Hilton Honors Aspire",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 钻石卡 免房券 resort",
+      "annualFee": 550,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 7,
+        "grocery": 3,
+        "flights": 7,
+        "hotels": 14,
+        "other": 3
+      },
+      "notes": "持卡即送希尔顿最高等级钻石（Diamond）会籍（享双人早餐/餐饮额度与行政酒廊）。",
+      "benefits": [
+        {
+          "title": "Hilton Resort 度假村半年报销",
+          "cap": 200,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $200（全年 $400），限官方 Resort 名录酒店挂房账消费"
+        },
+        {
+          "title": "季度机票直订报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "航司官网直订或 Amex Travel 机票每季度最高报销 $50，全年 $200"
+        },
+        {
+          "title": "希尔顿无限制年度免房券 (1晚估值)",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "每年 1 张全球几乎无积分上限的标准房免房券，按保守估值 $300 记账防过期"
+        },
+        {
+          "title": "CLEAR+ 年度会员报销",
+          "cap": 219,
+          "cadence": "自然年",
+          "note": "报销 CLEAR+ 会员年费"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-surpass",
+      "name": "Hilton Honors Surpass",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 金卡 季度50",
+      "annualFee": 150,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 6,
+        "grocery": 6,
+        "flights": 3,
+        "hotels": 12,
+        "other": 3
+      },
+      "notes": "自带希尔顿金卡（Gold）会籍（含早餐/餐饮额度）；自然年消费满 $15,000 可额外获赠 1 张免房券。",
+      "benefits": [
+        {
+          "title": "希尔顿酒店消费季度报销",
+          "cap": 50,
+          "cadence": "每季",
+          "note": "任意希尔顿旗下酒店直接消费每季度最高报销 $50，全年共 $200"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-hilton-honors",
+      "name": "Hilton Honors Card (无年费版)",
+      "issuer": "American Express",
+      "keywords": "hilton 希尔顿 抽屉卡 免年费",
+      "annualFee": 0,
+      "pointName": "Hilton",
+      "pointCpp": 0.45,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 5,
+        "flights": 3,
+        "hotels": 7,
+        "other": 3
+      },
+      "notes": "$0 年费希尔顿抽屉/降级保留卡：自带希尔顿银卡会籍（积分房住四送一），无境外交易手续费。",
+      "benefits": []
+    },
+    {
+      "catalogId": "amex-delta-gold",
+      "name": "Delta SkyMiles Gold",
+      "issuer": "American Express",
+      "keywords": "delta 达美航空 托运行李",
+      "annualFee": 150,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，次年起 $150；达美里程票 85 折（TakeOff 15）与首件免费托运；自然年刷满 $10,000 送 $200 达美飞行券。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "通过 delta.com 的 Delta Stays 预付酒店或民宿每年最高报销 $100"
+        },
+        {
+          "title": "美国网约车月度报销 (续卡第2年起)",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "注意：续卡交年费后第 2 年起生效且需 Enrollment，每月最高 $10"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-delta-platinum",
+      "name": "Delta SkyMiles Platinum",
+      "issuer": "American Express",
+      "keywords": "delta 达美白金 同行票 resy",
+      "annualFee": 350,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "每年自动送 $2,500 MQD 定级进度，达美里程票 85 折（TakeOff 15），首件免费托运行李。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "通过 Delta Stays 预付酒店或民宿每年最高报销 $150"
+        },
+        {
+          "title": "Resy 餐厅月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Resy 合作餐厅每月最高 $10，全年 $120"
+        },
+        {
+          "title": "美国网约车月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国网约车每月最高 $10，全年 $120"
+        },
+        {
+          "title": "达美往返同行票 (续卡第2年起估值)",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "续卡后发放美国境内/加勒比/中美洲主舱同行票（仅付税费），按保守估值 $200 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "amex-delta-reserve",
+      "name": "Delta SkyMiles Reserve",
+      "issuer": "American Express",
+      "keywords": "delta 达美紫卡 头等同行票 sky club",
+      "annualFee": 650,
+      "pointName": "Delta",
+      "pointCpp": 1.2,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "达美旗舰卡：每年送 $2,500 MQD 定级起步、15 次 Delta Sky Club 贵宾厅准入与 Centurion Lounge 准入（飞达美时）、里程票 85 折。",
+      "benefits": [
+        {
+          "title": "Delta Stays 预付酒店年度报销",
+          "cap": 200,
+          "cadence": "自然年",
+          "note": "通过 Delta Stays 预付酒店或民宿每年最高报销 $200"
+        },
+        {
+          "title": "Resy 餐厅月度报销",
+          "cap": 20,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国 Resy 合作餐厅每月最高 $20，全年 $240"
+        },
+        {
+          "title": "美国网约车月度报销",
+          "cap": 10,
+          "cadence": "每月",
+          "note": "需先 Enrollment；美国网约车每月最高 $10，全年 $120"
+        },
+        {
+          "title": "达美头等/超经往返同行票 (续卡估值)",
+          "cap": 350,
+          "cadence": "开卡周年",
+          "note": "续卡第 2 年起发放可订头等舱/Comfort+/主舱的往返同行票，按保守估值 $350 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "c1-venture-x",
+      "name": "Capital One Venture X",
+      "issuer": "Capital One",
+      "keywords": "vx c1 负年费 2x兜底 贵宾厅",
+      "annualFee": 395,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 5,
+        "hotels": 10,
+        "other": 2
+      },
+      "notes": "日常万物无脑 2x 兜底，Capital One Travel 订酒店/租车 10x、订机票 5x；主卡含 Capital One Lounge 与 Priority Pass。",
+      "benefits": [
+        {
+          "title": "Capital One Travel 年度旅行报销",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "在 Capital One Travel 预订机票/酒店/租车结账直接抵扣 $300"
+        },
+        {
+          "title": "周年 10,000 里程纪念礼 (保底等值)",
+          "cap": 100,
+          "cadence": "开卡周年",
+          "note": "每个续卡周年赠送 10,000 里程，保底等值 $100 旅行支出"
+        }
+      ]
+    },
+    {
+      "catalogId": "c1-venture",
+      "name": "Capital One Venture",
+      "issuer": "Capital One",
+      "keywords": "c1 venture 2x兜底",
+      "annualFee": 95,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 5,
+        "other": 2
+      },
+      "notes": "$95 年费日常万物无脑 2x 里程卡，Capital One Travel 订酒店/民宿/租车 5x，含最高 $120 Global Entry / TSA PreCheck 报销（每 4 年）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "c1-venture-one",
+      "name": "Capital One VentureOne",
+      "issuer": "Capital One",
+      "keywords": "c1 降级卡 免年费",
+      "annualFee": 0,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 1.25,
+        "grocery": 1.25,
+        "flights": 1.25,
+        "hotels": 5,
+        "other": 1.25
+      },
+      "notes": "$0 年费无境外手续费里程抽屉卡：常用于降级保留 C1 里程转点通道；Portal 订酒店/租车 5x，日常 1.25x。",
+      "benefits": []
+    },
+    {
+      "catalogId": "c1-savor",
+      "name": "Capital One Savor",
+      "issuer": "Capital One",
+      "keywords": "savorone 买菜吃饭娱乐3% 免年费",
+      "annualFee": 0,
+      "pointName": "C1",
+      "pointCpp": 1.6,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 1,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "$0 年费买菜吃饭主力卡（原 SavorOne 升级更名）：餐饮、超市买菜、演出娱乐与主流流媒体均 3%；若同持 Venture/VX 可转为 C1 里程（单持返现按 1¢ 计）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-strata-premier",
+      "name": "Citi Strata Premier",
+      "issuer": "Citi",
+      "keywords": "花旗 premier 一卡流 typ",
+      "annualFee": 95,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "五边形均衡一卡流：餐厅、超市、机票、酒店、加油/充电全线 3x，Citi Travel 订酒店/租车 10x，无境外手续费。",
+      "benefits": [
+        {
+          "title": "Citi Travel 满 $500 减 $100 酒店立减",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "每自然年在 CitiTravel.com 单笔订酒店税前满 $500 立减 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "citi-double-cash",
+      "name": "Citi Double Cash",
+      "issuer": "Citi",
+      "keywords": "花旗 dc 2%兜底 免年费 typ",
+      "annualFee": 0,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 2,
+        "other": 2
+      },
+      "notes": "$0 年费无上限万物 2x（刷卡 1% + 还款 1%）；若同持 Strata Premier 可按 1:1 转为高价值航司/酒店积分（单持返现按 1¢ 计，有境外手续费）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-custom-cash",
+      "name": "Citi Custom Cash",
+      "issuer": "Citi",
+      "keywords": "花旗 ccc 自选5% 免年费 typ",
+      "annualFee": 0,
+      "pointName": "TYP",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 5,
+        "grocery": 5,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费单类别 5x 补强卡：每个账单月自动对最高消费的 1 个合格类别（餐饮/超市/加油/指定旅行等，前 $500/月）给 5x，其余 1x（建议专卡专刷单一类别，可在编辑中将非主刷类别调回 1x）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-costco-anywhere",
+      "name": "Costco Anywhere Visa",
+      "issuer": "Citi",
+      "keywords": "好市多 costco 加油5% 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "卡本身 $0 年费（需持有付费 Costco 会员）：Costco 加油 5% / 其他加油与充电 4%（合并前 $7,000/年）、餐饮与旅行 3%、Costco 店网消费 2%，无境外手续费（每年 2 月统一发放年度返现券）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-aadvantage-platinum",
+      "name": "Citi AAdvantage Platinum Select",
+      "issuer": "Citi",
+      "keywords": "aa 美国航空 托运行李",
+      "annualFee": 99,
+      "pointName": "AA",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1,
+        "flights": 2,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "首年通常免年费，当前年费 $99（注：官方已预告 2027-01 起续卡/新申将升级为 $150 年费并新增 $100 机上消费报销与 Walmart+）；含美航境内首件免费托运，美航/餐饮/加油 2x；周年刷满 $20k 送 $125 美航机票券。",
+      "benefits": []
+    },
+    {
+      "catalogId": "citi-aadvantage-executive",
+      "name": "Citi AAdvantage Executive",
+      "issuer": "Citi",
+      "keywords": "aa 美国航空 admirals club 贵宾厅 inkind lyft",
+      "annualFee": 695,
+      "pointName": "AA",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "2026-08 改版后年费 $695（原 Grubhub 报销已下线）：自带完整 Admirals Club 贵宾厅会员，美航直订机票 4x（满额后可升至 5x），Citi Travel 订租车酒店 10x。",
+      "benefits": [
+        {
+          "title": "AA Vacations 度假套餐半年报销",
+          "cap": 250,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各最高报销 $250（全年 $500），限符合条件的 AA Vacations 套餐"
+        },
+        {
+          "title": "inKind 餐饮半年报销",
+          "cap": 100,
+          "cadence": "每半年",
+          "note": "绑卡至 inKind App 消费，1–6月与7–12月各最高报销 $100（全年 $200）"
+        },
+        {
+          "title": "Lyft 月度打车报销 (满3单触发)",
+          "cap": 15,
+          "cadence": "每月",
+          "note": "每个自然月完成 3 笔合格 Lyft 行程后获 $15 报销（全年最高 $180）"
+        },
+        {
+          "title": "Avis / Budget 租车年度报销",
+          "cap": 120,
+          "cadence": "自然年",
+          "note": "直接预付 Avis 或 Budget 租车每自然年最高报销 $120"
+        },
+        {
+          "title": "美航机上与贵宾厅消费年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "美航机上餐食/Wi-Fi 或 Admirals Club 内消费每年最高报销 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-atmos-summit",
+      "name": "Atmos Rewards Summit (Alaska)",
+      "issuer": "Bank of America",
+      "keywords": "alaska airlines hawaiian 阿拉斯加航空 夏威夷航空 高端卡 同行票 贵宾厅 boa",
+      "annualFee": 395,
+      "pointName": "Atmos",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "Alaska 阿拉斯加与夏威夷航空合并计划高端卡：餐饮、全部外币消费及自家航司均 3x；周年送 10,000 定级积分，直订航班延误≥2小时享 $50 即时补偿。",
+      "benefits": [
+        {
+          "title": "25K 全球里程同行抵扣券 (估值)",
+          "cap": 300,
+          "cadence": "开卡周年",
+          "note": "每开卡周年自动发放 25,000 分 Global Companion Award，可抵伙伴里程票，按保守估值 $300 记账"
+        },
+        {
+          "title": "Alaska Lounge 季度贵宾厅券 (2张)",
+          "cap": 100,
+          "cadence": "每季",
+          "note": "每季度发放 2 张阿拉斯加贵宾厅券（全年 8 张），按单季估值 $100 记账防过期"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-atmos-ascent",
+      "name": "Atmos Rewards Ascent (Alaska)",
+      "issuer": "Bank of America",
+      "keywords": "alaska airlines hawaiian 阿拉斯加航空 夏威夷航空 99伴飞票 同行票 boa",
+      "annualFee": 95,
+      "pointName": "Atmos",
+      "pointCpp": 1.5,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "Alaska 阿拉斯加/夏威夷航空主力联名卡：自家机票 3x，加油/充电/流媒体/公交网约车 2x；持卡购票含本人及同单最多 6 人首件免费托运，机上消费 8 折。",
+      "benefits": [
+        {
+          "title": "$99 同行机票券 (需年刷满 $6k 估值)",
+          "cap": 150,
+          "cadence": "开卡周年",
+          "note": "开卡周年内消费满 $6,000 后发放 $99（+税费）同行票，按保守省钱估值 $150 记账"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-customized-cash",
+      "name": "BofA Customized Cash Rewards",
+      "issuer": "Bank of America",
+      "keywords": "boa 123 网购3% 自选3% 免年费 preferred rewards",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 2,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典 123 卡：自选 1 个类别享 3%（网购/餐饮/旅行/药店/家居/加油，可在网银每月切换）、超市与批发俱乐部 2%（3%+2% 合并前 $2,500/季）；若有 BofA Preferred Rewards 砖户等级最高再享 +75% 加成（达 5.25%）。",
+      "benefits": []
+    },
+    {
+      "catalogId": "boa-premium-rewards",
+      "name": "BofA Premium Rewards",
+      "issuer": "Bank of America",
+      "keywords": "boa pr 航司杂费100 负年费 preferred rewards",
+      "annualFee": 95,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1.5,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1.5
+      },
+      "notes": "$95 年费但自带 $100 航司杂费报销（等效负年费）：旅行与餐饮 2%、日常万物 1.5%；若享 BofA Platinum Honors (+75%) 则提升至旅行餐饮 3.5% / 万物 2.625%，无境外手续费。",
+      "benefits": [
+        {
+          "title": "航司杂费年度报销",
+          "cap": 100,
+          "cadence": "自然年",
+          "note": "每自然年自动报销符合条件的美国国内航司选座、行李、贵宾厅等杂费最高 $100"
+        }
+      ]
+    },
+    {
+      "catalogId": "boa-premium-rewards-elite",
+      "name": "BofA Premium Rewards Elite",
+      "issuer": "Bank of America",
+      "keywords": "boa pre 高端卡 满血pps 生活报销",
+      "annualFee": 550,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 1.5,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1.5
+      },
+      "notes": "BofA 旗舰卡：含最多 4 份满血 Priority Pass Select（含机场餐厅额度）及 BofA Travel Center 积分订机票 8 折（叠加砖户 +75% 后极强）。",
+      "benefits": [
+        {
+          "title": "航司杂费年度报销",
+          "cap": 300,
+          "cadence": "自然年",
+          "note": "每自然年报销符合条件的航司选座、托运、贵宾厅单次票等杂费最高 $300"
+        },
+        {
+          "title": "生活方式日常年度报销",
+          "cap": 150,
+          "cadence": "自然年",
+          "note": "每自然年自动报销网约车、外卖配送、流媒体订阅及健身消费最高 $150"
+        }
+      ]
+    },
+    {
+      "catalogId": "bilt-obsidian",
+      "name": "Bilt Obsidian",
+      "issuer": "Bilt",
+      "keywords": "房租 房贷 bilt 2.0 酒店报销",
+      "annualFee": 95,
+      "pointName": "Bilt",
+      "pointCpp": 1.7,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 3,
+        "flights": 2,
+        "hotels": 2,
+        "other": 1
+      },
+      "notes": "Bilt 中端主力卡：每年在「餐饮 3x」或「超市 3x（前 $25k）」中二选一锁定（导入后可在编辑中将未选类别调为 1x）；旅行 2x；免手续费付房租/房贷按当期日常消费占比享 0.5x–1.25x。",
+      "benefits": [
+        {
+          "title": "Bilt Travel 酒店半年报销",
+          "cap": 50,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $50（全年 $100），须通过 Bilt Travel 预订连住 ≥2 晚"
+        }
+      ]
+    },
+    {
+      "catalogId": "bilt-palladium",
+      "name": "Bilt Palladium",
+      "issuer": "Bilt",
+      "keywords": "房租 房贷 bilt 高端卡 2x万物 pps",
+      "annualFee": 495,
+      "pointName": "Bilt",
+      "pointCpp": 1.7,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 2,
+        "hotels": 2,
+        "other": 2
+      },
+      "notes": "2026 Bilt 旗舰卡：日常万物无脑 2x Bilt 积分（高价值转点伙伴）、免手续费付房租/房贷攒点、含 Priority Pass 贵宾厅。",
+      "benefits": [
+        {
+          "title": "Bilt Travel 酒店半年报销",
+          "cap": 200,
+          "cadence": "每半年",
+          "note": "1–6月与7–12月各 $200（全年 $400），须通过 Bilt Travel 预订酒店"
+        },
+        {
+          "title": "Bilt Cash 年度抵扣金",
+          "cap": 200,
+          "cadence": "开卡周年",
+          "note": "每年发放 $200 Bilt Cash（有效期 12 个月）"
+        }
+      ]
+    },
+    {
+      "catalogId": "wf-autograph",
+      "name": "Wells Fargo Autograph",
+      "issuer": "Wells Fargo",
+      "keywords": "富国银行 旅行餐饮加油3x 免年费",
+      "annualFee": 0,
+      "pointName": "WF",
+      "pointCpp": 1.3,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 3,
+        "hotels": 3,
+        "other": 1
+      },
+      "notes": "$0 年费无境外手续费日常旅行卡：餐饮、机票/酒店旅行、加油/充电、公交地铁、主流流媒体、手机话费全线 3x，附最高 $600 手机损坏保障。",
+      "benefits": []
+    },
+    {
+      "catalogId": "wf-autograph-journey",
+      "name": "Wells Fargo Autograph Journey",
+      "issuer": "Wells Fargo",
+      "keywords": "富国银行 酒店5x 机票4x 直订",
+      "annualFee": 95,
+      "pointName": "WF",
+      "pointCpp": 1.4,
+      "multipliers": {
+        "dining": 3,
+        "grocery": 1,
+        "flights": 4,
+        "hotels": 5,
+        "other": 1
+      },
+      "notes": "免绑 Portal 直订利器：全球酒店直订 5x、航司机票直订 4x、其他旅行与餐厅 3x，无境外交易手续费，含手机保险。",
+      "benefits": [
+        {
+          "title": "直订机票满 $50 年度报销",
+          "cap": 50,
+          "cadence": "自然年",
+          "note": "直接购买机票满 $50 自动触发 $50 账单报销（等效年费仅 $45）"
+        }
+      ]
+    },
+    {
+      "catalogId": "usbank-altitude-connect",
+      "name": "U.S. Bank Altitude Connect",
+      "issuer": "U.S. Bank",
+      "keywords": "usb 免年费 pps 旅行加油4x",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 2,
+        "grocery": 2,
+        "flights": 4,
+        "hotels": 4,
+        "other": 1
+      },
+      "notes": "$0 年费良心旅行卡（已永久免除原 $95 年费）：旅行与加油/充电（前 $1,000/季）享 4x，餐饮/超市/流媒体 2x；罕见赠送每年 4 次免费 Priority Pass 贵宾厅与 Global Entry/TSA 报销。",
+      "benefits": []
+    },
+    {
+      "catalogId": "discover-it-cash-back",
+      "name": "Discover it Cash Back",
+      "issuer": "Discover",
+      "keywords": "发现卡 季度5% 入门神卡 免年费",
+      "annualFee": 0,
+      "pointName": "Cash",
+      "pointCpp": 1.0,
+      "multipliers": {
+        "dining": 1,
+        "grocery": 1,
+        "flights": 1,
+        "hotels": 1,
+        "other": 1
+      },
+      "notes": "$0 年费经典入门卡：每季度轮换类别 5% 返现（需手动激活，前 $1,500 消费，常含超市/餐厅/Amazon/数字钱包），首年双倍返现 Match，无境外手续费。",
+      "benefits": []
+    }
+  ]
+};
+
+      var STORAGE_KEY = "card_benefits_tracker_v2";
+      var LEGACY_KEY = "card_benefits_tracker_v1";
+      var HOLDER_COLORS = ["green", "amber", "blue", "purple"];
+
+      /* Default to ONLY 1 holder on fresh start */
+      function createDefaultHolders() {
+        return [
+          { id: "h1", name: "持卡人 1", color: "green" }
+        ];
+      }
+
+      function createEmptyState(existingHolders) {
+        return {
+          version: 2,
+          isDemoData: false,
+          holders: (existingHolders && existingHolders.length > 0)
+            ? existingHolders.map(function (h) { return { id: h.id, name: h.name, color: h.color }; })
+            : createDefaultHolders(),
+          cards: []
+        };
+      }
+
+      /* Normalize loaded or imported state, migrating untouched 0-card 2-holder v2 cache cleanly to 1 holder */
+      function normalizeState(raw) {
+        if (!raw || !Array.isArray(raw.cards)) return null;
+
+        var holders = [];
+        if (Array.isArray(raw.holders) && raw.holders.length > 0) {
+          raw.holders.forEach(function (h, idx) {
+            if (h && String(h.name || "").trim()) {
+              holders.push({
+                id: String(h.id || ("h" + (idx + 1))),
+                name: String(h.name).trim(),
+                color: HOLDER_COLORS.indexOf(h.color) !== -1 ? h.color : HOLDER_COLORS[idx % HOLDER_COLORS.length]
+              });
+            }
+          });
+        }
+
+        /* Cleanly migrate untouched 0-card default 2-holder cache ("持卡人 1" + "持卡人 2") to 1 holder */
+        if (
+          raw.cards.length === 0 &&
+          holders.length === 2 &&
+          holders[0].name === "持卡人 1" &&
+          holders[1].name === "持卡人 2"
+        ) {
+          holders = createDefaultHolders();
+        }
+
+        if (holders.length === 0) {
+          if (raw.cards.length === 0) {
+            holders = createDefaultHolders();
+          } else {
+            var seenNames = [];
+            raw.cards.forEach(function (c) {
+              var hName = String(c.holder || "").trim() || "持卡人 1";
+              if (seenNames.indexOf(hName) === -1) seenNames.push(hName);
+            });
+            if (seenNames.length === 0) seenNames = ["持卡人 1"];
+            holders = seenNames.map(function (nm, idx) {
+              return {
+                id: "h" + (idx + 1),
+                name: nm,
+                color: HOLDER_COLORS[idx % HOLDER_COLORS.length]
+              };
+            });
+          }
+        }
+
+        var byId = {};
+        var byName = {};
+        holders.forEach(function (h) {
+          byId[h.id] = h;
+          byName[h.name] = h;
+        });
+
+        var normalizedCards = raw.cards.map(function (c) {
+          var matched = (c.holderId && byId[c.holderId]) || (c.holder && byName[String(c.holder).trim()]);
+          if (!matched && c.holder) {
+            var newH = {
+              id: "h_" + (holders.length + 1) + "_" + Date.now(),
+              name: String(c.holder).trim(),
+              color: HOLDER_COLORS[holders.length % HOLDER_COLORS.length]
+            };
+            holders.push(newH);
+            byId[newH.id] = newH;
+            byName[newH.name] = newH;
+            matched = newH;
+          }
+          if (!matched) matched = holders[0];
+
+          var copy = {};
+          Object.keys(c).forEach(function (k) { copy[k] = c[k]; });
+          copy.holderId = matched.id;
+          copy.holder = matched.name;
+          copy.annualFee = Math.max(0, Number(copy.annualFee) || 0);
+          copy.feeMonth = Math.min(12, Math.max(1, Number(copy.feeMonth) || 1));
+          copy.annivDay = Math.min(28, Math.max(1, Number(copy.annivDay) || 15));
+          copy.benefits = Array.isArray(copy.benefits) ? copy.benefits : [];
+          return copy;
+        });
+
+        return {
+          version: 2,
+          isDemoData: Boolean(raw.isDemoData),
+          holders: holders,
+          cards: normalizedCards
+        };
+      }
+
+      /* Opt-in 4 Sample Cards using current dynamic holders (doesn't force a 2nd holder if user has 1) */
+      function createSampleDemoState(currentHolders) {
+        var holders = (currentHolders && currentHolders.length > 0) ? currentHolders : createDefaultHolders();
+        var hFirst = holders[0];
+        var hSecond = holders[1] || holders[0];
+
+        var now = new Date();
+        var urgentTarget = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 4);
+        var urgentMonth = urgentTarget.getMonth() + 1;
+        var urgentDay = urgentTarget.getDate();
+
+        return {
+          version: 2,
+          isDemoData: true,
+          holders: holders,
+          cards: [
+            {
+              id: "sample_csp",
+              name: "Chase Sapphire Preferred",
+              issuer: "Chase",
+              holderId: hFirst.id,
+              holder: hFirst.name,
+              annualFee: 95,
+              feeMonth: 4,
+              annivDay: 15,
+              pointCpp: 1.6,
+              pointName: "UR",
+              multipliers: { dining: 3, grocery: 3, flights: 2, hotels: 2, other: 1 },
+              notes: "线上买菜 3x，Chase Travel 旅行 5x",
+              benefits: [
+                { id: "b_csp_hotel", title: "Chase Travel 年度酒店报销", cap: 100, used: 0, cadence: "开卡周年", note: "通过 Chase Travel 预订酒店每开卡周年最高报销 $100" },
+                { id: "b_csp_dd", title: "DoorDash 非餐厅每月券", cap: 10, used: 10, cadence: "每月", note: "需激活 DashPass，适用于便利店/杂货非餐厅订单" }
+              ]
+            },
+            {
+              id: "sample_gold",
+              name: "Amex Gold",
+              issuer: "American Express",
+              holderId: hFirst.id,
+              holder: hFirst.name,
+              annualFee: 325,
+              feeMonth: 8,
+              annivDay: 12,
+              pointCpp: 1.6,
+              pointName: "MR",
+              multipliers: { dining: 4, grocery: 4, flights: 3, hotels: 1, other: 1 },
+              notes: "全球餐厅与美国超市主力卡",
+              benefits: [
+                { id: "b_gold_uber", title: "Uber / Uber Eats 月度金", cap: 10, used: 0, cadence: "每月", note: "绑卡至 Uber 账户每月自动发放 $10" },
+                { id: "b_gold_dining", title: "指定餐饮月度报销", cap: 10, used: 0, cadence: "每月", note: "需先 Enrollment；Grubhub / Five Guys 等适用" },
+                { id: "b_gold_resy", title: "Resy 餐厅半年报销", cap: 50, used: 22, cadence: "每半年", note: "需先 Enrollment；1–6月与7–12月各 $50" },
+                { id: "b_gold_dunkin", title: "Dunkin' 月度咖啡报销", cap: 7, used: 7, cadence: "每月", note: "需先 Enrollment；每月最高 $7" }
+              ]
+            },
+            {
+              id: "sample_aspire",
+              name: "Hilton Honors Aspire",
+              issuer: "American Express",
+              holderId: hSecond.id,
+              holder: hSecond.name,
+              annualFee: 550,
+              feeMonth: 11,
+              annivDay: 20,
+              pointCpp: 0.45,
+              pointName: "Hilton",
+              multipliers: { dining: 7, grocery: 3, flights: 7, hotels: 14, other: 3 },
+              notes: "自带希尔顿钻石会籍",
+              benefits: [
+                { id: "b_asp_resort", title: "Hilton Resort 度假村半年报销", cap: 200, used: 0, cadence: "每半年", note: "1–6月与7–12月各 $200，限官方 Resort 名录挂房账" },
+                { id: "b_asp_flight", title: "季度机票直订报销", cap: 50, used: 50, cadence: "每季", note: "航司直订或 Amex Travel 每季 $50" },
+                { id: "b_asp_clear", title: "CLEAR+ 年度会员报销", cap: 219, used: 219, cadence: "自然年", note: "报销 CLEAR+ 会员年费" }
+              ]
+            },
+            {
+              id: "sample_vx",
+              name: "Capital One Venture X",
+              issuer: "Capital One",
+              holderId: hSecond.id,
+              holder: hSecond.name,
+              annualFee: 395,
+              feeMonth: urgentMonth,
+              annivDay: urgentDay,
+              pointCpp: 1.6,
+              pointName: "C1",
+              multipliers: { dining: 2, grocery: 2, flights: 5, hotels: 10, other: 2 },
+              notes: "日常万物 2x 兜底，Portal 酒店 10x / 机票 5x",
+              benefits: [
+                { id: "b_vx_travel", title: "Capital One Travel 年度旅行报销", cap: 300, used: 120, cadence: "开卡周年", note: "Portal 预订机票/酒店/租车直接抵扣 $300" },
+                { id: "b_vx_miles", title: "周年 10,000 里程纪念礼 (保底等值)", cap: 100, used: 100, cadence: "开卡周年", note: "每年交年费后续赠 10,000 里程" }
+              ]
+            }
+          ]
+        };
+      }
+
+      /* Sandbox-Safe Persistent Storage Adapter */
+      var memoryStore = null;
+      var storageMode = "local";
+
+      function detectAndLoadStorage() {
+        try {
+          if (window.storage && typeof window.storage.get === "function") {
+            storageMode = "platform";
+          }
+        } catch (_) {}
+
+        try {
+          var testKey = "__cbt_probe__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+
+          var rawV2 = window.localStorage.getItem(STORAGE_KEY);
+          if (rawV2) {
+            var normV2 = normalizeState(JSON.parse(rawV2));
+            if (normV2) return normV2;
+          }
+
+          var rawV1 = window.localStorage.getItem(LEGACY_KEY);
+          if (rawV1) {
+            var parsedV1 = JSON.parse(rawV1);
+            if (parsedV1 && Array.isArray(parsedV1.cards) && parsedV1.isDemoData === false) {
+              var realCards = parsedV1.cards.filter(function (c) {
+                return String(c.id || "").indexOf("sample_") !== 0;
+              });
+              if (realCards.length > 0) {
+                return normalizeState({ version: 2, isDemoData: false, cards: realCards });
+              }
+            }
+          }
+        } catch (err) {
+          storageMode = "memory";
+          var banner = document.getElementById("storageBanner");
+          var statusText = document.getElementById("storageStatusText");
+          if (banner) banner.style.display = "block";
+          if (statusText) statusText.textContent = "沙盒内存模式 · 关闭前请导出 JSON 备份";
+        }
+        return null;
+      }
+
+      function persistState(data) {
+        memoryStore = data;
+        try {
+          if (window.storage && typeof window.storage.set === "function") {
+            window.storage.set(STORAGE_KEY, JSON.stringify(data));
+          }
+        } catch (_) {}
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (_) {
+          storageMode = "memory";
+        }
+      }
+
+      var state = detectAndLoadStorage() || createEmptyState();
+      persistState(state);
+
+      var ui = {
+        activeTab: "cards",
+        holderFilter: "all",
+        benefitFilter: "all",
+        swipeQuery: "",
+        logTarget: null,
+        editingCardId: null,
+        catalogIssuer: "all",
+        catalogQuery: "",
+        catalogPicks: {},
+        draftHolders: []
+      };
+
+      /* Cross-tab browser storage sync (if user has 2 localhost tabs open) */
+      window.addEventListener("storage", function (e) {
+        if (e && e.key === STORAGE_KEY && e.newValue) {
+          try {
+            var synced = normalizeState(JSON.parse(e.newValue));
+            if (synced) {
+              state = synced;
+              render();
+            }
+          } catch (_) {}
+        }
+      });
+
+      function showToast(msg) {
+        var el = document.getElementById("toastEl");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          el.style.display = "none";
+        }, 2300);
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatMoney(n) {
+        var num = Number(n) || 0;
+        return Number.isInteger(num) ? "$" + num : "$" + num.toFixed(2);
+      }
+
+      function getHolderById(hid) {
+        for (var i = 0; i < state.holders.length; i++) {
+          if (state.holders[i].id === hid) return state.holders[i];
+        }
+        return state.holders[0] || { id: "h1", name: "持卡人 1", color: "green" };
+      }
+
+      function getCardHolder(card) {
+        if (card && card.holderId) {
+          for (var i = 0; i < state.holders.length; i++) {
+            if (state.holders[i].id === card.holderId) return state.holders[i];
+          }
+        }
+        if (card && card.holder) {
+          for (var j = 0; j < state.holders.length; j++) {
+            if (state.holders[j].name === card.holder) return state.holders[j];
+          }
+        }
+        return state.holders[0] || { id: "h1", name: "持卡人 1", color: "green" };
+      }
+
+      function holderPillHtml(cardOrHolder) {
+        var h = (cardOrHolder && cardOrHolder.color) ? cardOrHolder : getCardHolder(cardOrHolder || {});
+        var color = HOLDER_COLORS.indexOf(h.color) !== -1 ? h.color : "green";
+        return '<span class="pill pill--h-' + color + '">' + escapeHtml(h.name) + "</span>";
+      }
+
+      function computeDaysLeft(cadence, card) {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var y = today.getFullYear();
+        var m = today.getMonth();
+        var end;
+
+        if (cadence === "每月") {
+          end = new Date(y, m + 1, 0);
+        } else if (cadence === "每季") {
+          var qEndMonth = Math.floor(m / 3) * 3 + 3;
+          end = new Date(y, qEndMonth, 0);
+        } else if (cadence === "每半年") {
+          end = m < 6 ? new Date(y, 6, 0) : new Date(y, 12, 0);
+        } else if (cadence === "自然年") {
+          end = new Date(y, 12, 0);
+        } else {
+          var feeM = (Number(card.feeMonth) || 1) - 1;
+          var annivD = Math.min(Math.max(Number(card.annivDay) || 28, 1), 28);
+          end = new Date(y, feeM, annivD);
+          if (end < today) {
+            end = new Date(y + 1, feeM, annivD);
+          }
+        }
+
+        var diffMs = end.getTime() - today.getTime();
+        return Math.max(0, Math.round(diffMs / 86400000));
+      }
+
+      function getFilteredCards() {
+        if (state.holders.length <= 1 || ui.holderFilter === "all") {
+          return state.cards.slice();
+        }
+        return state.cards.filter(function (c) {
+          return getCardHolder(c).id === ui.holderFilter;
+        });
+      }
+
+      function getAllBenefitItems(cards) {
+        var list = [];
+        cards.forEach(function (c) {
+          (c.benefits || []).forEach(function (b) {
+            var cap = Math.max(0, Number(b.cap) || 0);
+            var used = Math.min(cap, Math.max(0, Number(b.used) || 0));
+            var rem = Math.max(0, +(cap - used).toFixed(2));
+            var daysLeft = computeDaysLeft(b.cadence, c);
+            var isUrgent = rem > 0 && daysLeft <= 7;
+            list.push({
+              card: c,
+              benefit: b,
+              cap: cap,
+              used: used,
+              rem: rem,
+              daysLeft: daysLeft,
+              isUrgent: isUrgent,
+              isDone: rem <= 0
+            });
+          });
+        });
+        list.sort(function (a, b) {
+          if (a.isUrgent !== b.isUrgent) return a.isUrgent ? -1 : 1;
+          if (a.isDone !== b.isDone) return a.isDone ? 1 : -1;
+          return a.daysLeft - b.daysLeft;
+        });
+        return list;
+      }
+
+      /* Render Header Controls: Add/Manage buttons ONLY on Cards tab; Filter bar when >=2 holders (or 1-holder strip on Cards tab) */
+      function renderHeaderControls() {
+        var isCardsTab = ui.activeTab === "cards";
+        document.getElementById("headerCardActions").style.display = isCardsTab ? "flex" : "none";
+
+        if (ui.holderFilter !== "all" && !state.holders.some(function (h) { return h.id === ui.holderFilter; })) {
+          ui.holderFilter = "all";
+        }
+        if (state.holders.length <= 1) {
+          ui.holderFilter = "all";
+        }
+
+        var barRow = document.getElementById("holderBarRow");
+        var mount = document.getElementById("holderBarMount");
+        var gearBtn = document.getElementById("btnManageHolders");
+
+        if (state.holders.length <= 1) {
+          if (!isCardsTab) {
+            /* Secondary tabs with 1 holder need zero holder filter clutter */
+            barRow.style.display = "none";
+            return;
+          }
+          barRow.style.display = "flex";
+          gearBtn.style.display = "inline-flex";
+          gearBtn.textContent = "⚙️ 多人 / 改名";
+          var onlyH = state.holders[0] || { name: "持卡人 1", color: "green" };
+          mount.innerHTML =
+            '<div class="single-holder-strip">' +
+              '<span>当前卡包：' + holderPillHtml(onlyH) + '</span>' +
+              '<span style="font-size:11px;color:var(--ink-muted);">单人模式</span>' +
+            '</div>';
+        } else {
+          barRow.style.display = "flex";
+          /* Gear management button lives strictly on Cards tab */
+          gearBtn.style.display = isCardsTab ? "inline-flex" : "none";
+          gearBtn.textContent = "⚙️ 持卡人";
+
+          var segHtml = '<div class="segmented" role="tablist" aria-label="持卡人筛选">';
+          segHtml += '<button class="seg-btn' + (ui.holderFilter === "all" ? " active" : "") + '" data-holder="all" type="button">全部 (' + state.cards.length + ')</button>';
+          state.holders.forEach(function (h) {
+            var hCnt = state.cards.filter(function (c) { return getCardHolder(c).id === h.id; }).length;
+            var cls = "seg-btn" + (ui.holderFilter === h.id ? " active" : "");
+            segHtml += '<button class="' + cls + '" data-holder="' + escapeHtml(h.id) + '" type="button">' + escapeHtml(h.name) + ' (' + hCnt + ')</button>';
+          });
+          segHtml += '</div>';
+          mount.innerHTML = segHtml;
+        }
+      }
+
+      /* Backup & Wallet Management Footer — Rendered STRICTLY inside Cards Tab ONLY */
+      function renderCardsManagementFooterHtml() {
+        var html = '<section class="backup-card" aria-label="数据备份与隐私边界">';
+        html += '  <div class="backup-title">🔒 本地数据管理与备份（仅保存在当前浏览器）</div>';
+        html += '  <div class="backup-btns">';
+        html += '    <button class="btn btn-sm btn-gold" data-open-cat="1" type="button">📚 从 50 张美卡库加卡</button>';
+        html += '    <button class="btn btn-sm" data-open-holders="1" type="button">⚙️ 自定义持卡人</button>';
+        html += '    <button class="btn btn-sm" data-export-json="1" type="button">⬇️ 导出 JSON 备份</button>';
+        html += '    <button class="btn btn-sm" data-import-json="1" type="button">⬆️ 导入 JSON 备份</button>';
+        html += '    <button class="btn btn-sm" data-load-demo="1" type="button">⚡ 加载 4 张示例卡</button>';
+        if (state.cards.length > 0) {
+          html += '  <button class="btn btn-sm btn-danger-ghost" data-clear-all="1" type="button">🗑️ 清空全部</button>';
+        }
+        html += '  </div>';
+        html += '  <div class="footnote">';
+        html += '    • 隐私铁律：不连银行接口、不存卡号或 4 位尾号、不填真实姓名。<br/>';
+        html += '    • 使用边界：消费后手动点「+记一笔」；无系统弹窗推送，靠「7天内到期标红」防漏；清缓存或换手机前请先导出备份；发卡行条款变动请以官网为准。<br/>';
+        html += '    • 模板署名：基于 <b>card-benefits-tracker</b> Skill 生成 · 原创设计：<b>八小时外研究所 (after8hours)</b>';
+        html += '  </div>';
+        html += '</section>';
+        return html;
+      }
+
+      /* Minimal 1-line empty state for 年费 / 福利 / 刷哪张 when 0 cards */
+      function renderSecondaryEmptyHtml(tabLabel) {
+        return (
+          '<div class="secondary-empty">' +
+            '<div>尚未添加信用卡，添加后将自动同步生成「' + escapeHtml(tabLabel) + '」视图。</div>' +
+            '<button class="btn btn-primary" data-goto-cards-tab="1" type="button">去「卡片」页添加信用卡 →</button>' +
+          '</div>'
+        );
+      }
+
+      /* Render Tab 1: 卡片 (Owns ALL card-adding, holder config, and backup controls) */
+      function renderCardsTab(cards, benefits) {
+        var html = "";
+
+        if (state.cards.length === 0) {
+          html += '<div class="empty-hero">';
+          html += '  <div class="empty-hero-icon">💳</div>';
+          html += '  <h2>先从美卡库勾选你的信用卡</h2>';
+          html += '  <p>内置 <b>50 张北美主流信用卡</b> 2026 公开年费与报销参数，勾选后自动同步到「年费 / 福利 / 刷哪张」全部页面。</p>';
+          html += '  <button class="btn btn-gold empty-cta-primary" data-open-cat="1" type="button">📚 从 50 张热门美卡库一键选卡</button>';
+          html += '  <div class="empty-cta-row">';
+          html += '    <button class="btn" data-open-custom="1" type="button">+ 手动添加自定义卡</button>';
+          html += '    <button class="btn" data-load-demo="1" type="button">⚡ 先加载 4 张示例卡体验</button>';
+          html += '  </div>';
+          html += '</div>';
+          html += renderCardsManagementFooterHtml();
+          return html;
+        }
+
+        var totalFee = cards.reduce(function (s, c) { return s + (Number(c.annualFee) || 0); }, 0);
+        var urgentItems = benefits.filter(function (x) { return x.isUrgent; });
+        var totalUsed = benefits.reduce(function (s, x) { return s + x.used; }, 0);
+
+        html += '<div class="summary-grid">';
+        html += '  <div class="metric-card metric-card--dark">';
+        html += '    <div class="metric-label">持卡数量 / 年费合计</div>';
+        html += '    <div class="metric-val">' + cards.length + ' 张 · ' + formatMoney(totalFee) + '</div>';
+        html += '    <div class="metric-note">本期福利已回血 ' + formatMoney(totalUsed) + '（共 ' + benefits.length + ' 项福利）</div>';
+        html += '  </div>';
+        html += '  <div class="metric-card">';
+        html += '    <div class="metric-label">待用福利提醒</div>';
+        html += '    <div class="metric-val" style="color:' + (urgentItems.length ? 'var(--danger)' : 'var(--ok)') + ';">' +
+                (urgentItems.length ? urgentItems.length + ' 项标红' : '0 项紧急') + '</div>';
+        html += '    <div class="metric-note">' + (urgentItems.length ? '7 天内重置，点此去清零' : '近期无 7 天内过期项') + '</div>';
+        html += '  </div>';
+        html += '</div>';
+
+        html += '<div class="wallet-toolbar">';
+        html += '  <span class="wallet-toolbar-left">全部共 ' + state.cards.length + ' 张（点「编辑」改扣年费月/福利）</span>';
+        html += '  <button class="btn btn-sm btn-danger-ghost" data-clear-all="1" type="button">🗑️ 清空全部</button>';
+        html += '</div>';
+
+        if (urgentItems.length > 0) {
+          html += '<div class="urgent-callout" data-goto-urgent="1">';
+          html += '  <div><strong>⏰ ' + urgentItems.length + ' 项福利 ≤ 7 天即将过期</strong><br/><span>包含 ' + escapeHtml(urgentItems[0].benefit.title) + '（剩 ' + formatMoney(urgentItems[0].rem) + '）</span></div>';
+          html += '  <span class="pill pill--urgent">去记一笔 →</span>';
+          html += '</div>';
+        }
+
+        if (cards.length === 0) {
+          var activeHolderName = ui.holderFilter === "all" ? "" : getHolderById(ui.holderFilter).name;
+          html += '<div class="card-box" style="text-align:center;padding:24px 16px;color:var(--ink-muted);align-items:center;">';
+          html += '  <div>「' + escapeHtml(activeHolderName) + '」名下暂无卡片</div>';
+          html += '  <button class="btn btn-gold" data-open-cat="1" type="button" style="margin-top:6px;">📚 为该分组选卡</button>';
+          html += '</div>';
+          html += renderCardsManagementFooterHtml();
+          return html;
+        }
+
+        var groups = {};
+        cards.forEach(function (c) {
+          var key = c.issuer || "其他发卡行";
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(c);
+        });
+
+        Object.keys(groups).sort().forEach(function (issuer) {
+          html += '<div class="group-header"><span>' + escapeHtml(issuer) + '</span><span>' + groups[issuer].length + ' 张</span></div>';
+          groups[issuer].forEach(function (c) {
+            var m = c.multipliers || {};
+            var chips = [];
+            if (m.dining > 1) chips.push('餐饮 <b>' + m.dining + 'x</b>');
+            if (m.grocery > 1) chips.push('超市 <b>' + m.grocery + 'x</b>');
+            if (m.flights > 1) chips.push('机票 <b>' + m.flights + 'x</b>');
+            if (m.hotels > 1) chips.push('酒店 <b>' + m.hotels + 'x</b>');
+            chips.push('日常 <b>' + (m.other || 1) + 'x</b>');
+
+            var cPerks = (c.benefits || []).length;
+            var cUnfinished = (c.benefits || []).filter(function (b) { return (Number(b.used) || 0) < (Number(b.cap) || 0); }).length;
+            var perkBadge = cPerks === 0 ? "无固定报销" : (cPerks + " 项福利" + (cUnfinished ? " (" + cUnfinished + " 待用)" : " (已清零)"));
+            var feeText = Number(c.annualFee) === 0 ? "$0 免年费" : ("年费 " + formatMoney(c.annualFee) + " · " + escapeHtml(c.feeMonth) + "月扣");
+
+            html += '<div class="card-box">';
+            html += '  <div class="card-top">';
+            html += '    <div style="min-width:0;flex:1;">';
+            html += '      <div class="card-title">' + escapeHtml(c.name) + '</div>';
+            html += '      <div class="badge-row">' +
+                    (state.holders.length > 1 ? holderPillHtml(c) : '') +
+                    '<span class="pill">' + feeText + '</span>' +
+                    '<span class="pill">' + perkBadge + '</span>' +
+                    '</div>';
+            html += '    </div>';
+            html += '    <div class="card-btn-group">';
+            html += '      <button class="btn btn-sm" data-edit-card="' + escapeHtml(c.id) + '" type="button">编辑</button>';
+            html += '      <button class="btn btn-sm btn-danger-ghost" data-remove-card="' + escapeHtml(c.id) + '" type="button">移除</button>';
+            html += '    </div>';
+            html += '  </div>';
+            html += '  <div class="mult-row">' + chips.map(function (ch) { return '<span class="mult-chip">' + ch + '</span>'; }).join("") + '</div>';
+            if (c.notes) {
+              html += '<div class="subtle-note">' + escapeHtml(c.notes) + '</div>';
+            }
+            html += '</div>';
+          });
+        });
+
+        html += renderCardsManagementFooterHtml();
+        return html;
+      }
+
+      /* Render Tab 2: 年费 (Pure Read View — Zero Add-Card / Backup Clutter) */
+      function renderFeesTab(cards) {
+        if (state.cards.length === 0) {
+          return renderSecondaryEmptyHtml("年费日历");
+        }
+
+        if (cards.length === 0) {
+          return '<div class="card-box" style="text-align:center;padding:24px;color:var(--ink-muted);">当前持卡人筛选下暂无卡片。</div>';
+        }
+
+        var paidCards = cards.filter(function (c) { return (Number(c.annualFee) || 0) > 0; });
+        var freeCards = cards.filter(function (c) { return (Number(c.annualFee) || 0) === 0; });
+        var totalFee = paidCards.reduce(function (s, c) { return s + (Number(c.annualFee) || 0); }, 0);
+
+        var subLine = "已同步 " + cards.length + " 张卡（" + paidCards.length + " 张年费卡 · " + freeCards.length + " 张免年费卡）";
+        if (state.holders.length > 1) {
+          var breakdownParts = state.holders.map(function (h) {
+            var sub = cards.filter(function (c) { return getCardHolder(c).id === h.id; })
+                           .reduce(function (s, c) { return s + (Number(c.annualFee) || 0); }, 0);
+            return escapeHtml(h.name) + " " + formatMoney(sub);
+          });
+          subLine += " ｜ " + breakdownParts.join(" · ");
+        }
+
+        var html = '<div class="metric-card metric-card--dark">';
+        html += '  <div class="metric-label">全年总年费</div>';
+        html += '  <div class="metric-val">' + formatMoney(totalFee) + ' <span style="font-size:13px;font-weight:600;color:#BDB9AE;">/ ' + cards.length + ' 张卡</span></div>';
+        html += '  <div class="metric-note">' + subLine + '</div>';
+        html += '</div>';
+
+        if (paidCards.length === 0) {
+          /* All synced cards are $0 annual fee — show them clearly right away instead of 12 empty month rows! */
+          html += '<div class="card-box">';
+          html += '  <div class="card-title">🎉 当前 ' + freeCards.length + ' 张卡全部为 $0 免年费卡</div>';
+          html += '  <div class="subtle-note">全年无任何年费扣款负担，长期持有即可：</div>';
+          html += '  <div class="badge-row">' + freeCards.map(function (c) {
+            var hSuffix = state.holders.length > 1 ? (" · " + escapeHtml(getCardHolder(c).name)) : "";
+            return '<span class="pill pill--done">✓ ' + escapeHtml(c.name) + hSuffix + ' ($0)</span>';
+          }).join("") + '</div>';
+          html += '</div>';
+          return html;
+        }
+
+        html += '<div class="subtle-note" style="padding:0 3px;">💡 新导入卡片默认标在 1 月，可在「卡片」页点「编辑」改为你的实际开卡扣费月份：</div>';
+
+        html += '<div class="timeline-list">';
+        for (var m = 1; m <= 12; m++) {
+          var mCards = paidCards.filter(function (c) { return Number(c.feeMonth) === m; });
+          if (mCards.length === 0) {
+            html += '<div class="month-row month-row--empty">';
+            html += '  <div class="month-badge">' + m + '月</div>';
+            html += '  <div style="font-size:12.5px;color:var(--ink-muted);padding-top:3px;">本月无年费扣款</div>';
+            html += '</div>';
+          } else {
+            var mSum = mCards.reduce(function (s, c) { return s + (Number(c.annualFee) || 0); }, 0);
+            html += '<div class="month-row month-row--active">';
+            html += '  <div class="month-badge">' + m + '月</div>';
+            html += '  <div class="month-cards">';
+            mCards.forEach(function (c) {
+              html += '<div class="month-card-item">';
+              html += '  <span>' + escapeHtml(c.name) + (state.holders.length > 1 ? (' ' + holderPillHtml(c)) : '') + '</span>';
+              html += '  <span>' + formatMoney(c.annualFee) + '</span>';
+              html += '</div>';
+            });
+            if (mCards.length > 1) {
+              html += '<div style="font-size:11.5px;color:var(--ink-secondary);text-align:right;">本月小计：' + formatMoney(mSum) + '</div>';
+            }
+            html += '  </div>';
+            html += '</div>';
+          }
+        }
+        html += '</div>';
+
+        if (freeCards.length > 0) {
+          html += '<div class="card-box">';
+          html += '  <div class="card-title">🌱 $0 免年费长期持有卡（' + freeCards.length + ' 张）</div>';
+          html += '  <div class="badge-row">' + freeCards.map(function (c) {
+            var hSuffix = state.holders.length > 1 ? (" · " + escapeHtml(getCardHolder(c).name)) : "";
+            return '<span class="pill">' + escapeHtml(c.name) + hSuffix + '</span>';
+          }).join("") + '</div>';
+          html += '</div>';
+        }
+        return html;
+      }
+
+      /* Render Tab 3: 福利 (Pure Tracking View — Zero Add-Card / Backup Clutter) */
+      function renderBenefitsTab(cards, benefits) {
+        if (state.cards.length === 0) {
+          return renderSecondaryEmptyHtml("福利进度");
+        }
+
+        if (cards.length === 0) {
+          return '<div class="card-box" style="text-align:center;padding:24px;color:var(--ink-muted);">当前持卡人筛选下暂无卡片。</div>';
+        }
+
+        var totalCap = benefits.reduce(function (s, x) { return s + x.cap; }, 0);
+        var totalUsed = benefits.reduce(function (s, x) { return s + x.used; }, 0);
+        var urgentCnt = benefits.filter(function (x) { return x.isUrgent; }).length;
+        var pendingCnt = benefits.filter(function (x) { return !x.isDone; }).length;
+        var doneCnt = benefits.filter(function (x) { return x.isDone; }).length;
+
+        var html = '<div class="summary-grid">';
+        html += '  <div class="metric-card metric-card--dark">';
+        html += '    <div class="metric-label">本期已用 / 福利池总额</div>';
+        html += '    <div class="metric-val">' + formatMoney(totalUsed) + ' <span style="font-size:13px;font-weight:600;color:#BDB9AE;">/ ' + formatMoney(totalCap) + '</span></div>';
+        html += '    <div class="metric-note">已同步 ' + cards.length + ' 张卡 · 待回血 ' + formatMoney(Math.max(0, totalCap - totalUsed)) + '</div>';
+        html += '  </div>';
+        html += '  <div class="metric-card">';
+        html += '    <div class="metric-label">7 天内到期标红</div>';
+        html += '    <div class="metric-val" style="color:' + (urgentCnt ? 'var(--danger)' : 'var(--ok)') + ';">' + urgentCnt + ' 项</div>';
+        html += '    <div class="metric-note">共 ' + benefits.length + ' 项周期报销福利</div>';
+        html += '  </div>';
+        html += '</div>';
+
+        if (benefits.length === 0) {
+          var syncedNames = cards.map(function (c) { return escapeHtml(c.name); }).join("、");
+          html += '<div class="card-box" style="padding:18px 16px;">';
+          html += '  <div class="card-title">✅ 已同步你的 ' + cards.length + ' 张卡片</div>';
+          html += '  <div style="font-size:13px;color:var(--ink-secondary);line-height:1.5;">当前卡包（' + syncedNames + '）暂无需要按周期盯防的固定报销额度。如需手动添加季度激活或自定义 offer，可切到「卡片」页点对应卡片的「编辑」补充。</div>';
+          html += '</div>';
+          return html;
+        }
+
+        var filters = [
+          { key: "all", label: "全部 (" + benefits.length + ")" },
+          { key: "pending", label: "待使用 (" + pendingCnt + ")" },
+          { key: "urgent", label: "≤7天标红 (" + urgentCnt + ")" },
+          { key: "done", label: "已用完 (" + doneCnt + ")" }
+        ];
+
+        html += '<div class="chip-bar">';
+        filters.forEach(function (f) {
+          var cls = "filter-chip" + (ui.benefitFilter === f.key ? " active" : "");
+          html += '<button class="' + cls + '" data-bf="' + f.key + '" type="button">' + f.label + '</button>';
+        });
+        html += '</div>';
+
+        var visible = benefits.filter(function (x) {
+          if (ui.benefitFilter === "pending") return !x.isDone;
+          if (ui.benefitFilter === "urgent") return x.isUrgent;
+          if (ui.benefitFilter === "done") return x.isDone;
+          return true;
+        });
+
+        if (visible.length === 0) {
+          html += '<div class="card-box" style="text-align:center;padding:24px 16px;color:var(--ink-muted);align-items:center;">';
+          html += '  <div>当前子筛选下没有福利项（全部共 ' + benefits.length + ' 项）</div>';
+          html += '  <button class="btn btn-sm" data-bf="all" type="button" style="margin-top:4px;">查看全部 ' + benefits.length + ' 项福利</button>';
+          html += '</div>';
+          return html;
+        }
+
+        visible.forEach(function (item) {
+          var pct = item.cap > 0 ? Math.min(100, Math.round((item.used / item.cap) * 100)) : 100;
+          var boxCls = "card-box" + (item.isUrgent ? " card-box--urgent" : "");
+          var fillCls = "progress-fill" + (item.isDone ? " progress-fill--done" : (item.isUrgent ? " progress-fill--urgent" : ""));
+
+          var statusPill = "";
+          if (item.isDone) {
+            statusPill = '<span class="pill pill--done">✓ 本期已用完</span>';
+          } else if (item.isUrgent) {
+            statusPill = '<span class="pill pill--urgent">⏰ 剩 ' + item.daysLeft + ' 天到期 · 速用</span>';
+          } else {
+            statusPill = '<span class="pill">剩 ' + item.daysLeft + ' 天重置</span>';
+          }
+
+          html += '<div class="' + boxCls + '">';
+          html += '  <div class="card-top">';
+          html += '    <div>';
+          html += '      <div class="card-title">' + escapeHtml(item.benefit.title) + '</div>';
+          html += '      <div class="badge-row">' +
+                  (state.holders.length > 1 ? holderPillHtml(item.card) : '') +
+                  '<span class="pill">' + escapeHtml(item.card.name) + '</span>' +
+                  '<span class="pill pill--gold">' + escapeHtml(item.benefit.cadence) + '</span>' +
+                  statusPill +
+                  '</div>';
+          if (item.benefit.note) {
+            html += '    <div class="subtle-note" style="margin-top:4px;">' + escapeHtml(item.benefit.note) + '</div>';
+          }
+          html += '    </div>';
+          html += '  </div>';
+
+          html += '  <div class="progress-wrap">';
+          html += '    <div class="progress-meta">';
+          html += '      <span>已用 ' + formatMoney(item.used) + ' / 总额 ' + formatMoney(item.cap) + '</span>';
+          html += '      <span style="color:' + (item.isDone ? 'var(--ok)' : (item.isUrgent ? 'var(--danger)' : 'var(--ink)')) + ';">' +
+                  (item.isDone ? '剩余 $0' : '还剩 ' + formatMoney(item.rem)) + '</span>';
+          html += '    </div>';
+          html += '    <div class="progress-track"><div class="' + fillCls + '" style="width:' + pct + '%;"></div></div>';
+          html += '  </div>';
+
+          html += '  <div class="benefit-actions">';
+          html += '    <button class="btn btn-sm" data-reset-b="' + escapeHtml(item.card.id) + '::' + escapeHtml(item.benefit.id) + '" type="button">重置本期</button>';
+          if (!item.isDone) {
+            html += '  <button class="btn btn-sm btn-primary" data-log-b="' + escapeHtml(item.card.id) + '::' + escapeHtml(item.benefit.id) + '" type="button">+ 记一笔</button>';
+          } else {
+            html += '  <span style="font-size:12px;color:var(--ok);font-weight:700;">本期已回血完毕</span>';
+          }
+          html += '  </div>';
+          html += '</div>';
+        });
+
+        return html;
+      }
+
+      /* Render Tab 4: 刷哪张 (Pure Lookup View — Zero Add-Card / Backup Clutter) */
+      function renderSwipeTab(cards) {
+        if (state.cards.length === 0) {
+          return renderSecondaryEmptyHtml("刷哪张速查");
+        }
+
+        var scenes = [
+          { key: "dining", icon: "🍽️", title: "餐饮吃饭 / 外卖咖啡", keywords: "吃饭 餐饮 餐厅 外卖 咖啡 dining restaurant doordash uber eats resy" },
+          { key: "grocery", icon: "🛒", title: "超市买菜 / 生鲜日用", keywords: "买菜 超市 生鲜 全食 grocery supermarket whole foods amazon fresh" },
+          { key: "flights", icon: "✈️", title: "机票航空 / 出行交通", keywords: "机票 航空 飞机 航班 flights airline travel alaska delta" },
+          { key: "hotels", icon: "🏨", title: "酒店住宿 / 度假村", keywords: "酒店 住宿 住店 度假村 hotel resort hilton marriott ihg hyatt chase travel" },
+          { key: "other", icon: "💳", title: "日常万物兜底（非特定类别）", keywords: "日常 兜底 万物 其他 网购 水电 账单 catch-all everyday other" }
+        ];
+
+        var q = ui.swipeQuery.trim().toLowerCase();
+
+        var html = '<div class="search-box">';
+        html += '  <input class="search-input" id="swipeSearchInput" type="text" placeholder="搜消费场景或卡名：吃饭、买菜、机票、酒店、兜底…" value="' + escapeHtml(ui.swipeQuery) + '" />';
+        html += '  <button class="search-clear" id="btnClearSearch" type="button" style="display:' + (q ? 'block' : 'none') + ';">✕</button>';
+        html += '</div>';
+
+        if (cards.length === 0) {
+          html += '<div class="card-box" style="text-align:center;padding:24px;color:var(--ink-muted);">当前持卡人筛选下暂无卡片。</div>';
+          return html;
+        }
+
+        var anySceneMatched = !q || scenes.some(function (sc) {
+          return sc.title.toLowerCase().indexOf(q) !== -1 || sc.keywords.indexOf(q) !== -1;
+        });
+
+        var matchedAny = false;
+        scenes.forEach(function (sc) {
+          var ranked = cards.slice().sort(function (a, b) {
+            var ma = (Number((a.multipliers || {})[sc.key]) || 1) * (Number(a.pointCpp) || 1);
+            var mb = (Number((b.multipliers || {})[sc.key]) || 1) * (Number(b.pointCpp) || 1);
+            return mb - ma;
+          });
+
+          var sceneMatch = !q || sc.title.toLowerCase().indexOf(q) !== -1 || sc.keywords.indexOf(q) !== -1;
+          if (q && anySceneMatched && !sceneMatch) return;
+          var filteredRanks = sceneMatch ? ranked : ranked.filter(function (c) {
+            return c.name.toLowerCase().indexOf(q) !== -1 || (c.issuer || "").toLowerCase().indexOf(q) !== -1;
+          });
+
+          if (filteredRanks.length === 0) return;
+          matchedAny = true;
+
+          var topList = filteredRanks.slice(0, 3);
+          html += '<div class="card-box">';
+          html += '  <div class="card-title">' + sc.icon + ' ' + escapeHtml(sc.title) + '</div>';
+          html += '  <div style="display:flex;flex-direction:column;gap:6px;">';
+          topList.forEach(function (c, idx) {
+            var mult = Number((c.multipliers || {})[sc.key]) || 1;
+            var cpp = Number(c.pointCpp) || 1;
+            var estPct = +(mult * cpp).toFixed(1);
+            var ptLabel = c.pointName ? " " + escapeHtml(c.pointName) : "";
+            var rCls = "rank-item" + (idx === 0 ? " rank-item--top" : "");
+            html += '<div class="' + rCls + '">';
+            html += '  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">';
+            html += '    <span style="font-size:12px;font-weight:800;color:' + (idx === 0 ? '#7A5C00' : 'var(--ink-muted)') + ';">' + (idx === 0 ? '★ 首选' : '#' + (idx + 1)) + '</span>';
+            html += '    <span style="font-size:13.5px;font-weight:800;">' + escapeHtml(c.name) + '</span>';
+            if (state.holders.length > 1) {
+              html +=    holderPillHtml(c);
+            }
+            html += '  </div>';
+            html += '  <div style="text-align:right;white-space:nowrap;">';
+            html += '    <span style="font-size:14px;font-weight:900;color:' + (idx === 0 ? '#7A5C00' : 'var(--ink)') + ';">' + mult + 'x' + ptLabel + '</span>';
+            if (c.pointCpp) {
+              html += '  <div style="font-size:10.5px;color:var(--ink-muted);font-weight:600;">≈' + estPct + '% 回报</div>';
+            }
+            html += '  </div>';
+            html += '</div>';
+          });
+          html += '  </div>';
+          html += '</div>';
+        });
+
+        if (!matchedAny) {
+          html += '<div class="card-box" style="text-align:center;padding:24px;color:var(--ink-muted);">未找到与「' + escapeHtml(ui.swipeQuery) + '」匹配的场景或卡片，可刷日常万物兜底卡。</div>';
+        }
+
+        return html;
+      }
+
+      function render() {
+        renderHeaderControls();
+
+        var demoBannerEl = document.getElementById("demoBanner");
+        if (demoBannerEl) {
+          /* Demo banner shown ONLY on Cards tab when opt-in demo cards are active */
+          demoBannerEl.style.display = (ui.activeTab === "cards" && state.isDemoData && state.cards.length > 0) ? "flex" : "none";
+        }
+
+        var cards = getFilteredCards();
+        var allBenefitsForHolder = getAllBenefitItems(cards);
+        var urgentCount = allBenefitsForHolder.filter(function (x) { return x.isUrgent; }).length;
+
+        var navBadge = document.getElementById("urgentNavBadge");
+        if (urgentCount > 0) {
+          navBadge.textContent = String(urgentCount);
+          navBadge.style.display = "inline-flex";
+        } else {
+          navBadge.style.display = "none";
+        }
+
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === ui.activeTab);
+        });
+
+        var container = document.getElementById("tabContainer");
+        var shouldRefocusSearch = document.activeElement && document.activeElement.id === "swipeSearchInput";
+        var caretPos = shouldRefocusSearch ? document.activeElement.selectionStart : 0;
+
+        if (ui.activeTab === "cards") {
+          container.innerHTML = renderCardsTab(cards, allBenefitsForHolder);
+        } else if (ui.activeTab === "fees") {
+          container.innerHTML = renderFeesTab(cards);
+        } else if (ui.activeTab === "benefits") {
+          container.innerHTML = renderBenefitsTab(cards, allBenefitsForHolder);
+        } else {
+          container.innerHTML = renderSwipeTab(cards);
+        }
+
+        var searchEl = document.getElementById("swipeSearchInput");
+        if (searchEl) {
+          searchEl.addEventListener("input", function (e) {
+            ui.swipeQuery = e.target.value;
+            render();
+          });
+          if (shouldRefocusSearch) {
+            searchEl.focus();
+            try { searchEl.setSelectionRange(caretPos, caretPos); } catch (_) {}
+          }
+        }
+        var clearBtn = document.getElementById("btnClearSearch");
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function () {
+            ui.swipeQuery = "";
+            render();
+          });
+        }
+      }
+
+      /* ============================================================
+         Manage Holders Modal Logic (⚙️ 自定义持卡人 / 分组)
+         ============================================================ */
+      function countCardsForHolder(hid) {
+        return state.cards.filter(function (c) { return getCardHolder(c).id === hid; }).length;
+      }
+
+      function renderHoldersEditRows() {
+        var canDelete = ui.draftHolders.length > 1;
+        var html = "";
+        ui.draftHolders.forEach(function (h, idx) {
+          var cardCnt = countCardsForHolder(h.id);
+          var color = HOLDER_COLORS.indexOf(h.color) !== -1 ? h.color : HOLDER_COLORS[idx % HOLDER_COLORS.length];
+          html += '<div class="holder-edit-row" data-hrow-idx="' + idx + '">';
+          html += '  <button class="color-cycle-btn dot-h-' + color + '" data-hcolor-idx="' + idx + '" type="button" title="点击切换标签颜色"></button>';
+          html += '  <input class="form-input h-name-input" data-hname-idx="' + idx + '" type="text" maxlength="16" placeholder="如 P1 / 我 / 配偶 / 商业卡" value="' + escapeHtml(h.name) + '" style="flex:1;padding:7px 9px;" />';
+          if (cardCnt > 0) {
+            html += '<span class="pill" style="flex-shrink:0;">' + cardCnt + ' 张卡</span>';
+          }
+          html += '  <button class="btn btn-sm btn-danger-ghost" data-hdel-idx="' + idx + '" type="button"' + (canDelete ? "" : " disabled") + '>删</button>';
+          html += '</div>';
+        });
+        document.getElementById("holdersEditList").innerHTML = html;
+      }
+
+      function openHoldersModal() {
+        ui.draftHolders = state.holders.map(function (h) {
+          return { id: h.id, name: h.name, color: h.color };
+        });
+        renderHoldersEditRows();
+        document.getElementById("holdersModal").classList.add("open");
+      }
+
+      function closeHoldersModal() {
+        document.getElementById("holdersModal").classList.remove("open");
+      }
+
+      function syncDraftInputsFromDom() {
+        document.querySelectorAll("#holdersEditList .h-name-input").forEach(function (inp) {
+          var idx = Number(inp.getAttribute("data-hname-idx"));
+          if (ui.draftHolders[idx]) {
+            ui.draftHolders[idx].name = inp.value;
+          }
+        });
+      }
+
+      function containsCardNumberPattern(text) {
+        return /\b\d{13,19}\b/.test(text) || /(?:尾号|ending\s*in)\s*\d{4}/i.test(text);
+      }
+
+      function saveHoldersModal() {
+        syncDraftInputsFromDom();
+        var cleaned = [];
+        var seen = {};
+        for (var i = 0; i < ui.draftHolders.length; i++) {
+          var nm = String(ui.draftHolders[i].name || "").trim();
+          if (!nm) {
+            showToast("持卡人 / 分组名称不能为空");
+            return;
+          }
+          if (containsCardNumberPattern(nm)) {
+            showToast("安全拦截：请勿在标签名中填写卡号或尾号");
+            return;
+          }
+          if (seen[nm]) {
+            showToast("标签名称「" + nm + "」重复，请区分命名");
+            return;
+          }
+          seen[nm] = true;
+          cleaned.push({
+            id: ui.draftHolders[i].id,
+            name: nm,
+            color: ui.draftHolders[i].color
+          });
+        }
+
+        if (cleaned.length === 0) return;
+
+        state.holders = cleaned;
+        var byId = {};
+        state.holders.forEach(function (h) { byId[h.id] = h; });
+        var fallbackHolder = state.holders[0];
+
+        var reassignedCount = 0;
+        state.cards.forEach(function (c) {
+          if (byId[c.holderId]) {
+            c.holder = byId[c.holderId].name;
+          } else {
+            c.holderId = fallbackHolder.id;
+            c.holder = fallbackHolder.name;
+            reassignedCount += 1;
+          }
+        });
+
+        Object.keys(ui.catalogPicks).forEach(function (cid) {
+          var pickMap = ui.catalogPicks[cid];
+          if (!pickMap) return;
+          Object.keys(pickMap).forEach(function (hid) {
+            if (!byId[hid]) delete pickMap[hid];
+          });
+        });
+
+        if (ui.holderFilter !== "all" && !byId[ui.holderFilter]) {
+          ui.holderFilter = "all";
+        }
+
+        persistState(state);
+        closeHoldersModal();
+        render();
+        if (document.getElementById("catalogModal").classList.contains("open")) {
+          renderCatalogModal();
+        }
+        if (reassignedCount > 0) {
+          showToast("已更新标签，原分组下 " + reassignedCount + " 张卡已归入「" + fallbackHolder.name + "」");
+        } else {
+          showToast("已保存持卡人标签设置");
+        }
+      }
+
+      /* ============================================================
+         1-Click US Card Catalog Picker + 1-Holder Clean Mode
+         ============================================================ */
+      function getCatalogCardPickedCount(catalogId) {
+        var p = ui.catalogPicks[catalogId];
+        if (!p) return 0;
+        var sum = 0;
+        state.holders.forEach(function (h) {
+          sum += (p[h.id] || 0);
+        });
+        return sum;
+      }
+
+      function countTotalCatalogPicks() {
+        var total = 0;
+        Object.keys(ui.catalogPicks).forEach(function (cid) {
+          total += getCatalogCardPickedCount(cid);
+        });
+        return total;
+      }
+
+      function renderHolderPickControls(catalogId, holderObj, count, isSingleHolderMode) {
+        var color = HOLDER_COLORS.indexOf(holderObj.color) !== -1 ? holderObj.color : "green";
+        var activeCls = "btn-h-" + color + "-active";
+        var idleCls = "btn-h-" + color;
+        var hid = holderObj.id;
+        var idleLabel = isSingleHolderMode ? "+ 加入" : ("+ " + escapeHtml(holderObj.name));
+        var pickedOneLabel = isSingleHolderMode ? "✓ 已选 ✕" : ("✓ " + escapeHtml(holderObj.name) + " ✕");
+        var pickedMultiPrefix = isSingleHolderMode ? "已选" : escapeHtml(holderObj.name);
+
+        if (count <= 0) {
+          return (
+            '<div class="pick-group">' +
+              '<button class="btn btn-sm ' + idleCls + '" data-pick-toggle="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button">' + idleLabel + '</button>' +
+            '</div>'
+          );
+        }
+
+        if (count === 1) {
+          return (
+            '<div class="pick-group">' +
+              '<button class="btn btn-sm ' + activeCls + '" data-pick-toggle="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button" title="点击取消选择">' + pickedOneLabel + '</button>' +
+              '<button class="step-btn" data-pick-inc="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button" title="同款持有多张 (+1)">+1</button>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="pick-group">' +
+            '<button class="step-btn" data-pick-dec="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button" aria-label="减少 1 张">−</button>' +
+            '<button class="btn btn-sm ' + activeCls + '" data-pick-clear-slot="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button" title="点击取消全部">' + pickedMultiPrefix + ' ×' + count + ' ✕</button>' +
+            '<button class="step-btn" data-pick-inc="' + escapeHtml(catalogId) + "::" + escapeHtml(hid) + '" type="button" aria-label="增加 1 张">+</button>' +
+          '</div>'
+        );
+      }
+
+      function renderSelectedTray() {
+        var allCat = CARDS_CATALOG.cards || [];
+        var totalPicked = countTotalCatalogPicks();
+        var trayEl = document.getElementById("selectedTray");
+        if (totalPicked <= 0) {
+          trayEl.style.display = "none";
+          return;
+        }
+
+        var isSingle = state.holders.length <= 1;
+        trayEl.style.display = "flex";
+        document.getElementById("selectedTrayLabel").textContent =
+          "已选 (" + totalPicked + " 张) · 点标签 ✕ 直接取消";
+
+        var chips = [];
+        allCat.forEach(function (c) {
+          var p = ui.catalogPicks[c.catalogId];
+          if (!p) return;
+          state.holders.forEach(function (h) {
+            var cnt = p[h.id] || 0;
+            if (cnt > 0) {
+              var holderSuffix = isSingle ? "" : (" · " + escapeHtml(h.name));
+              chips.push(
+                '<button class="picked-chip" data-tray-remove="' + escapeHtml(c.catalogId) + "::" + escapeHtml(h.id) + '" type="button">' +
+                  '<span>' + escapeHtml(c.name) + holderSuffix + (cnt > 1 ? ' ×' + cnt : '') + '</span>' +
+                  '<span class="picked-chip-x">✕</span>' +
+                '</button>'
+              );
+            }
+          });
+        });
+        document.getElementById("selectedTrayChips").innerHTML = chips.join("");
+      }
+
+      function renderCatalogModal() {
+        var allCat = CARDS_CATALOG.cards || [];
+        var isSingle = state.holders.length <= 1;
+        var coreIssuers = ["Chase", "American Express", "Capital One", "Citi", "Bank of America"];
+        var issuerGroups = [
+          { key: "all", label: "全部 (" + allCat.length + ")" },
+          { key: "Chase", label: "Chase (" + allCat.filter(function (c) { return c.issuer === "Chase"; }).length + ")" },
+          { key: "American Express", label: "Amex (" + allCat.filter(function (c) { return c.issuer === "American Express"; }).length + ")" },
+          { key: "Capital One", label: "Capital One (" + allCat.filter(function (c) { return c.issuer === "Capital One"; }).length + ")" },
+          { key: "Citi", label: "Citi (" + allCat.filter(function (c) { return c.issuer === "Citi"; }).length + ")" },
+          { key: "Bank of America", label: "Alaska · BofA (" + allCat.filter(function (c) { return c.issuer === "Bank of America"; }).length + ")" },
+          { key: "other", label: "Bilt · 其他 (" + allCat.filter(function (c) { return coreIssuers.indexOf(c.issuer) === -1; }).length + ")" }
+        ];
+
+        var chipsHtml = "";
+        issuerGroups.forEach(function (g) {
+          var cls = "filter-chip" + (ui.catalogIssuer === g.key ? " active" : "");
+          chipsHtml += '<button class="' + cls + '" data-cat-issuer="' + escapeHtml(g.key) + '" type="button">' + escapeHtml(g.label) + '</button>';
+        });
+
+        var chipsEl = document.getElementById("catalogIssuerChips");
+        var prevScroll = chipsEl.scrollLeft;
+        chipsEl.innerHTML = chipsHtml;
+        chipsEl.scrollLeft = prevScroll;
+        var activeChip = chipsEl.querySelector(".filter-chip.active");
+        if (activeChip && activeChip.scrollIntoView) {
+          try { activeChip.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (_) {}
+        }
+
+        var q = ui.catalogQuery.trim().toLowerCase();
+        document.getElementById("btnClearCatalogSearch").style.display = q ? "block" : "none";
+
+        var filtered = allCat.filter(function (c) {
+          if (ui.catalogIssuer === "other") {
+            if (coreIssuers.indexOf(c.issuer) !== -1) return false;
+          } else if (ui.catalogIssuer !== "all" && c.issuer !== ui.catalogIssuer) {
+            return false;
+          }
+          if (!q) return true;
+          if (q === "免年费" || q === "0年费" || q === "$0") return Number(c.annualFee) === 0;
+          var hay = (
+            c.name + " " + c.issuer + " " + (c.keywords || "") + " " + (c.pointName || "") + " " + (c.notes || "") + " " +
+            (c.benefits || []).map(function (b) { return b.title; }).join(" ")
+          ).toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        var listHtml = "";
+        if (filtered.length === 0) {
+          listHtml = '<div class="card-box" style="text-align:center;padding:24px;color:var(--ink-muted);">未搜到匹配卡片，可关闭弹窗点右上角「+ 自定义」手动添加。</div>';
+        } else {
+          filtered.forEach(function (c) {
+            var pick = ui.catalogPicks[c.catalogId] || {};
+            var pickedTotal = getCatalogCardPickedCount(c.catalogId);
+            var itemCls = "catalog-item" + (pickedTotal > 0 ? " catalog-item--picked" : "");
+            var feePill = Number(c.annualFee) === 0
+              ? '<span class="pill pill--done">$0 免年费</span>'
+              : '<span class="pill">年费 ' + formatMoney(c.annualFee) + '</span>';
+
+            var perksSummary = (c.benefits && c.benefits.length > 0)
+              ? c.benefits.map(function (b) { return b.title + " (" + formatMoney(b.cap) + "/" + b.cadence + ")"; }).join(" · ")
+              : "无固定报销项 · 纯消费返点 / 会籍抽屉卡";
+
+            var dynamicHolderBtns = state.holders.map(function (h) {
+              return renderHolderPickControls(c.catalogId, h, pick[h.id] || 0, isSingle);
+            }).join("");
+
+            listHtml += '<div class="' + itemCls + '" data-cat-card="' + escapeHtml(c.catalogId) + '">';
+            listHtml += '  <div>';
+            listHtml += '    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">';
+            listHtml += '      <div class="card-title">' + escapeHtml(c.name) + '</div>';
+            listHtml +=        feePill;
+            listHtml += '    </div>';
+            listHtml += '    <div class="badge-row">';
+            listHtml += '      <span class="pill">' + escapeHtml(c.issuer) + '</span>';
+            if (c.pointName) {
+              listHtml += '    <span class="pill pill--gold">' + escapeHtml(c.pointName) + ' (估值 ' + c.pointCpp + '¢)</span>';
+            }
+            if (pickedTotal > 0) {
+              listHtml += '    <button class="pill" data-pick-clear-card="' + escapeHtml(c.catalogId) + '" type="button" style="background:var(--ink);color:#fff;border:none;cursor:pointer;">✓ 已选 ' + pickedTotal + ' 张 · 取消 ✕</button>';
+            }
+            listHtml += '    </div>';
+            listHtml += '  </div>';
+            listHtml += '  <div style="font-size:12px;font-weight:600;color:var(--ink-secondary);line-height:1.4;">🎁 ' + escapeHtml(perksSummary) + '</div>';
+            if (c.notes) {
+              listHtml += '<div class="subtle-note">' + escapeHtml(c.notes) + '</div>';
+            }
+            listHtml += '  <div class="catalog-pick-bar">';
+            listHtml += '    <span style="font-size:11.5px;color:var(--ink-muted);font-weight:600;">' +
+                        (pickedTotal > 0 ? '再点一次已选按钮即可取消：' : '点按添加到卡包：') + '</span>';
+            listHtml += '    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' + dynamicHolderBtns + '</div>';
+            listHtml += '  </div>';
+            listHtml += '</div>';
+          });
+        }
+        document.getElementById("catalogListContainer").innerHTML = listHtml;
+
+        renderSelectedTray();
+
+        var clearRow = document.getElementById("clearExistingRow");
+        if (state.cards.length > 0) {
+          clearRow.style.display = "flex";
+          document.getElementById("chkClearExistingText").textContent =
+            state.isDemoData
+              ? "清空当前 4 张示例卡后再导入"
+              : ("清空现有 " + state.cards.length + " 张卡片后再导入（不勾则追加）");
+        } else {
+          clearRow.style.display = "none";
+        }
+
+        var totalPicked = countTotalCatalogPicks();
+        var importBtn = document.getElementById("btnConfirmCatalogImport");
+        importBtn.disabled = totalPicked === 0;
+        importBtn.textContent = totalPicked > 0
+          ? ("一键导入卡包（已选 " + totalPicked + " 张）")
+          : "请先勾选你的卡片（已选 0 张）";
+      }
+
+      function openCatalogModal(forceClearDefault) {
+        ui.catalogPicks = {};
+        ui.catalogIssuer = "all";
+        ui.catalogQuery = "";
+        document.getElementById("catalogSearchInput").value = "";
+        var shouldClear = forceClearDefault != null ? Boolean(forceClearDefault) : Boolean(state.isDemoData);
+        document.getElementById("chkClearExisting").checked = shouldClear;
+        renderCatalogModal();
+        document.getElementById("catalogModal").classList.add("open");
+      }
+
+      function closeCatalogModal() {
+        document.getElementById("catalogModal").classList.remove("open");
+      }
+
+      function confirmCatalogImport() {
+        var totalPicked = countTotalCatalogPicks();
+        if (totalPicked === 0) return;
+
+        var clearFirst = state.cards.length === 0 || document.getElementById("chkClearExisting").checked;
+        var importedCards = [];
+        var stamp = Date.now();
+        var seq = 0;
+
+        (CARDS_CATALOG.cards || []).forEach(function (tpl) {
+          var pick = ui.catalogPicks[tpl.catalogId];
+          if (!pick) return;
+
+          state.holders.forEach(function (h) {
+            var count = pick[h.id] || 0;
+            for (var i = 1; i <= count; i++) {
+              seq += 1;
+              var displayName = count > 1 ? (tpl.name + " #" + i) : tpl.name;
+              var cardId = "cat_" + tpl.catalogId + "_" + stamp + "_" + seq;
+              var clonedBenefits = (tpl.benefits || []).map(function (b, bIdx) {
+                return {
+                  id: cardId + "_b" + (bIdx + 1),
+                  title: b.title,
+                  cap: Number(b.cap) || 0,
+                  used: 0,
+                  cadence: b.cadence,
+                  note: b.note || ""
+                };
+              });
+
+              importedCards.push({
+                id: cardId,
+                name: displayName,
+                issuer: tpl.issuer,
+                holderId: h.id,
+                holder: h.name,
+                annualFee: Number(tpl.annualFee) || 0,
+                feeMonth: 1,
+                annivDay: 15,
+                pointCpp: Number(tpl.pointCpp) || 1,
+                pointName: tpl.pointName || "",
+                multipliers: {
+                  dining: Number((tpl.multipliers || {}).dining) || 1,
+                  grocery: Number((tpl.multipliers || {}).grocery) || 1,
+                  flights: Number((tpl.multipliers || {}).flights) || 1,
+                  hotels: Number((tpl.multipliers || {}).hotels) || 1,
+                  other: Number((tpl.multipliers || {}).other) || 1
+                },
+                notes: tpl.notes || "",
+                benefits: clonedBenefits
+              });
+            }
+          });
+        });
+
+        state.cards = clearFirst ? importedCards : state.cards.concat(importedCards);
+        state.isDemoData = false;
+        /* Always reset sub-filters so newly added cards & perks show immediately across all 4 tabs */
+        ui.holderFilter = "all";
+        ui.benefitFilter = "all";
+        ui.swipeQuery = "";
+        ui.activeTab = "cards";
+
+        persistState(state);
+        closeCatalogModal();
+        render();
+        showToast("已导入 " + importedCards.length + " 张卡片，年费/福利/刷哪张已同步！");
+      }
+
+      /* Clear All, Demo, and Export Helpers */
+      function openConfirmClearModal() {
+        document.getElementById("confirmClearModal").classList.add("open");
+      }
+      function closeConfirmClearModal() {
+        document.getElementById("confirmClearModal").classList.remove("open");
+      }
+      function executeClearAllCards() {
+        state = createEmptyState(state.holders);
+        ui.holderFilter = "all";
+        ui.benefitFilter = "all";
+        ui.swipeQuery = "";
+        persistState(state);
+        closeConfirmClearModal();
+        render();
+        showToast("已清空全部卡片");
+      }
+
+      function loadSampleDemoCards() {
+        state = createSampleDemoState(state.holders);
+        ui.holderFilter = "all";
+        ui.benefitFilter = "all";
+        ui.swipeQuery = "";
+        ui.activeTab = "cards";
+        persistState(state);
+        render();
+        showToast("已加载 4 张示例卡（随时可点「清空全部」移除）");
+      }
+
+      function exportJsonBackup() {
+        var now = new Date();
+        var stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "card-tracker-backup-" + stamp + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已导出 JSON 备份文件");
+      }
+
+      /* Quick Log Modal Logic */
+      function openLogModal(cardId, benefitId) {
+        var card = state.cards.find(function (c) { return c.id === cardId; });
+        if (!card) return;
+        var b = (card.benefits || []).find(function (x) { return x.id === benefitId; });
+        if (!b) return;
+
+        var rem = Math.max(0, +((Number(b.cap) || 0) - (Number(b.used) || 0)).toFixed(2));
+        ui.logTarget = { cardId: cardId, benefitId: benefitId, rem: rem };
+
+        document.getElementById("logModalDesc").textContent =
+          card.name + " · " + b.title + "（本期剩余额度 " + formatMoney(rem) + "）";
+        var input = document.getElementById("logAmountInput");
+        input.value = String(rem);
+
+        var quickWrap = document.getElementById("logQuickBtns");
+        var presets = [5, 10, 25, 50, 100].filter(function (v) { return v < rem; });
+        var qHtml = '<button class="btn btn-sm btn-gold" data-qamt="' + rem + '" type="button">一键记满剩余 (' + formatMoney(rem) + ')</button>';
+        presets.forEach(function (v) {
+          qHtml += '<button class="btn btn-sm" data-qamt="' + v + '" type="button">+$' + v + '</button>';
+        });
+        quickWrap.innerHTML = qHtml;
+
+        document.getElementById("logModal").classList.add("open");
+      }
+
+      function closeLogModal() {
+        document.getElementById("logModal").classList.remove("open");
+        ui.logTarget = null;
+      }
+
+      /* Add / Edit Custom Card Modal Logic */
+      function createBenefitEditRowHtml(b) {
+        var title = b ? b.title : "";
+        var cap = b ? b.cap : 50;
+        var used = b ? b.used : 0;
+        var cadence = b ? b.cadence : "每月";
+        var bid = b && b.id ? b.id : ("b_" + Date.now() + "_" + Math.floor(Math.random() * 999));
+        var cadences = ["每月", "每季", "每半年", "自然年", "开卡周年"];
+
+        var opts = cadences.map(function (c) {
+          return '<option value="' + c + '"' + (c === cadence ? " selected" : "") + ">" + c + "</option>";
+        }).join("");
+
+        return (
+          '<div class="benefit-edit-row" data-bid="' + escapeHtml(bid) + '">' +
+            '<div style="display:flex;gap:6px;">' +
+              '<input class="form-input b-title" type="text" placeholder="福利名称（如 每月餐饮报销，无则留空）" value="' + escapeHtml(title) + '" style="flex:1;" />' +
+              '<button class="btn btn-sm btn-danger-ghost b-remove" type="button">删</button>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;">' +
+              '<select class="form-select b-cadence">' + opts + '</select>' +
+              '<input class="form-input b-cap" type="number" min="1" step="1" placeholder="总额$" value="' + escapeHtml(cap) + '" title="本期总额度 ($)" />' +
+              '<input class="form-input b-used" type="number" min="0" step="0.01" placeholder="已用$" value="' + escapeHtml(used) + '" title="本期已用 ($)" />' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function populateHolderSelect(selectedHolderId) {
+        var sel = document.getElementById("fHolder");
+        sel.innerHTML = state.holders.map(function (h) {
+          return '<option value="' + escapeHtml(h.id) + '"' + (h.id === selectedHolderId ? " selected" : "") + ">" + escapeHtml(h.name) + "</option>";
+        }).join("");
+      }
+
+      function openCardModal(cardId) {
+        var card = cardId ? state.cards.find(function (c) { return c.id === cardId; }) : null;
+        ui.editingCardId = card ? card.id : null;
+
+        var defaultHid = card
+          ? getCardHolder(card).id
+          : (ui.holderFilter !== "all" ? ui.holderFilter : state.holders[0].id);
+        populateHolderSelect(defaultHid);
+
+        document.getElementById("cardModalTitle").textContent = card ? "编辑卡片与扣年费月" : "新增自定义卡片";
+        document.getElementById("fCardName").value = card ? card.name : "";
+        document.getElementById("fIssuer").value = card ? card.issuer : "";
+        document.getElementById("fAnnualFee").value = card ? card.annualFee : 95;
+        document.getElementById("fFeeMonth").value = card ? String(card.feeMonth) : "1";
+        document.getElementById("fAnnivDay").value = card ? (card.annivDay || 15) : 15;
+
+        var m = (card && card.multipliers) || { dining: 3, grocery: 1, flights: 2, hotels: 2, other: 1 };
+        document.getElementById("mDining").value = m.dining || 1;
+        document.getElementById("mGrocery").value = m.grocery || 1;
+        document.getElementById("mFlights").value = m.flights || 1;
+        document.getElementById("mHotels").value = m.hotels || 1;
+        document.getElementById("mOther").value = m.other || 1;
+
+        var bContainer = document.getElementById("benefitRowsContainer");
+        if (card && card.benefits && card.benefits.length) {
+          bContainer.innerHTML = card.benefits.map(createBenefitEditRowHtml).join("");
+        } else if (card) {
+          bContainer.innerHTML = "";
+        } else {
+          bContainer.innerHTML = createBenefitEditRowHtml({ title: "", cap: 50, used: 0, cadence: "每月" });
+        }
+
+        document.getElementById("btnDeleteCard").style.display = card ? "inline-flex" : "none";
+        document.getElementById("cardModal").classList.add("open");
+      }
+
+      function closeCardModal() {
+        document.getElementById("cardModal").classList.remove("open");
+        ui.editingCardId = null;
+      }
+
+      function saveCardFromModal() {
+        var name = document.getElementById("fCardName").value.trim();
+        var issuer = document.getElementById("fIssuer").value.trim() || "其他发卡行";
+        if (!name) {
+          showToast("请填写卡片名称");
+          return;
+        }
+        if (containsCardNumberPattern(name) || containsCardNumberPattern(issuer)) {
+          showToast("安全拦截：请勿填写卡号或 4 位卡尾号");
+          return;
+        }
+
+        var wasEditing = Boolean(ui.editingCardId);
+        var prevCard = wasEditing ? state.cards.find(function (c) { return c.id === ui.editingCardId; }) : null;
+        var prevBenefitNotes = {};
+        if (prevCard && prevCard.benefits) {
+          prevCard.benefits.forEach(function (pb) { prevBenefitNotes[pb.id] = pb.note || ""; });
+        }
+
+        var benefits = [];
+        document.querySelectorAll("#benefitRowsContainer .benefit-edit-row").forEach(function (row) {
+          var t = row.querySelector(".b-title").value.trim();
+          var cap = Math.max(0, Number(row.querySelector(".b-cap").value) || 0);
+          var used = Math.min(cap, Math.max(0, Number(row.querySelector(".b-used").value) || 0));
+          var cad = row.querySelector(".b-cadence").value;
+          var bid = row.getAttribute("data-bid");
+          if (t && cap > 0) {
+            benefits.push({ id: bid, title: t, cap: cap, used: used, cadence: cad, note: prevBenefitNotes[bid] || "" });
+          }
+        });
+
+        var chosenHolder = getHolderById(document.getElementById("fHolder").value);
+
+        var payload = {
+          id: ui.editingCardId || ("card_" + Date.now()),
+          name: name,
+          issuer: issuer,
+          holderId: chosenHolder.id,
+          holder: chosenHolder.name,
+          annualFee: Math.max(0, Number(document.getElementById("fAnnualFee").value) || 0),
+          feeMonth: Math.min(12, Math.max(1, Number(document.getElementById("fFeeMonth").value) || 1)),
+          annivDay: Math.min(28, Math.max(1, Number(document.getElementById("fAnnivDay").value) || 15)),
+          pointCpp: prevCard && prevCard.pointCpp ? prevCard.pointCpp : 1,
+          pointName: prevCard && prevCard.pointName ? prevCard.pointName : "",
+          notes: prevCard && prevCard.notes ? prevCard.notes : "",
+          multipliers: {
+            dining: Math.max(1, Number(document.getElementById("mDining").value) || 1),
+            grocery: Math.max(1, Number(document.getElementById("mGrocery").value) || 1),
+            flights: Math.max(1, Number(document.getElementById("mFlights").value) || 1),
+            hotels: Math.max(1, Number(document.getElementById("mHotels").value) || 1),
+            other: Math.max(1, Number(document.getElementById("mOther").value) || 1)
+          },
+          benefits: benefits
+        };
+
+        if (wasEditing) {
+          var idx = state.cards.findIndex(function (c) { return c.id === ui.editingCardId; });
+          if (idx !== -1) state.cards[idx] = payload;
+        } else {
+          state.cards.push(payload);
+        }
+
+        /* Ensure active filter never hides the just-saved card or its perks */
+        if (ui.holderFilter !== "all" && ui.holderFilter !== payload.holderId) {
+          ui.holderFilter = "all";
+        }
+        ui.benefitFilter = "all";
+        state.isDemoData = false;
+
+        persistState(state);
+        closeCardModal();
+        render();
+        showToast(wasEditing ? "已保存修改，各页面已同步" : "已添加新卡片，各页面已同步");
+      }
+
+      /* Event Bindings */
+      document.querySelector(".bottom-nav").addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-btn");
+        if (!btn) return;
+        ui.activeTab = btn.getAttribute("data-tab");
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("holderBarMount").addEventListener("click", function (e) {
+        var btn = e.target.closest(".seg-btn");
+        if (!btn) return;
+        ui.holderFilter = btn.getAttribute("data-holder");
+        render();
+      });
+
+      document.getElementById("btnManageHolders").addEventListener("click", openHoldersModal);
+      document.getElementById("btnCatalogEditHolders").addEventListener("click", openHoldersModal);
+      document.getElementById("btnCloseHoldersModal").addEventListener("click", closeHoldersModal);
+      document.getElementById("btnCancelHoldersModal").addEventListener("click", closeHoldersModal);
+      document.getElementById("btnSaveHoldersModal").addEventListener("click", saveHoldersModal);
+
+      document.getElementById("btnAddHolderRow").addEventListener("click", function () {
+        syncDraftInputsFromDom();
+        var nextNum = ui.draftHolders.length + 1;
+        var candidateName = "持卡人 " + nextNum;
+        while (ui.draftHolders.some(function (h) { return h.name === candidateName; })) {
+          nextNum += 1;
+          candidateName = "持卡人 " + nextNum;
+        }
+        ui.draftHolders.push({
+          id: "h_" + Date.now() + "_" + nextNum,
+          name: candidateName,
+          color: HOLDER_COLORS[ui.draftHolders.length % HOLDER_COLORS.length]
+        });
+        renderHoldersEditRows();
+      });
+
+      document.getElementById("holdersEditList").addEventListener("click", function (e) {
+        var colorBtn = e.target.closest("[data-hcolor-idx]");
+        if (colorBtn) {
+          syncDraftInputsFromDom();
+          var cIdx = Number(colorBtn.getAttribute("data-hcolor-idx"));
+          if (ui.draftHolders[cIdx]) {
+            var cur = HOLDER_COLORS.indexOf(ui.draftHolders[cIdx].color);
+            ui.draftHolders[cIdx].color = HOLDER_COLORS[(cur + 1) % HOLDER_COLORS.length];
+            renderHoldersEditRows();
+          }
+          return;
+        }
+        var delBtn = e.target.closest("[data-hdel-idx]");
+        if (delBtn && !delBtn.disabled) {
+          syncDraftInputsFromDom();
+          var dIdx = Number(delBtn.getAttribute("data-hdel-idx"));
+          if (ui.draftHolders.length > 1) {
+            ui.draftHolders.splice(dIdx, 1);
+            renderHoldersEditRows();
+          }
+        }
+      });
+
+      document.getElementById("btnOpenCatalog").addEventListener("click", function () {
+        openCatalogModal(null);
+      });
+      document.getElementById("demoBannerOpen").addEventListener("click", function () {
+        openCatalogModal(true);
+      });
+      document.getElementById("btnExitDemoNow").addEventListener("click", function () {
+        executeClearAllCards();
+      });
+
+      document.getElementById("btnCancelClearAll").addEventListener("click", closeConfirmClearModal);
+      document.getElementById("btnCancelClearAll2").addEventListener("click", closeConfirmClearModal);
+      document.getElementById("btnConfirmClearAll").addEventListener("click", executeClearAllCards);
+
+      document.getElementById("btnCloseCatalogModal").addEventListener("click", closeCatalogModal);
+      document.getElementById("btnConfirmCatalogImport").addEventListener("click", confirmCatalogImport);
+      document.getElementById("btnClearCatalogPicks").addEventListener("click", function () {
+        ui.catalogPicks = {};
+        renderCatalogModal();
+      });
+
+      document.getElementById("selectedTrayChips").addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-tray-remove]");
+        if (!chip) return;
+        var p = chip.getAttribute("data-tray-remove").split("::");
+        if (ui.catalogPicks[p[0]]) {
+          ui.catalogPicks[p[0]][p[1]] = 0;
+          renderCatalogModal();
+        }
+      });
+
+      document.getElementById("catalogSearchInput").addEventListener("input", function (e) {
+        ui.catalogQuery = e.target.value;
+        renderCatalogModal();
+      });
+      document.getElementById("btnClearCatalogSearch").addEventListener("click", function () {
+        ui.catalogQuery = "";
+        document.getElementById("catalogSearchInput").value = "";
+        renderCatalogModal();
+      });
+      document.getElementById("catalogIssuerChips").addEventListener("click", function (e) {
+        var chip = e.target.closest("[data-cat-issuer]");
+        if (!chip) return;
+        ui.catalogIssuer = chip.getAttribute("data-cat-issuer");
+        renderCatalogModal();
+      });
+      document.getElementById("catalogListContainer").addEventListener("click", function (e) {
+        var tog = e.target.closest("[data-pick-toggle]");
+        if (tog) {
+          var tp = tog.getAttribute("data-pick-toggle").split("::");
+          if (!ui.catalogPicks[tp[0]]) ui.catalogPicks[tp[0]] = {};
+          ui.catalogPicks[tp[0]][tp[1]] = (ui.catalogPicks[tp[0]][tp[1]] || 0) > 0 ? 0 : 1;
+          renderCatalogModal();
+          return;
+        }
+        var inc = e.target.closest("[data-pick-inc]");
+        if (inc) {
+          var p = inc.getAttribute("data-pick-inc").split("::");
+          if (!ui.catalogPicks[p[0]]) ui.catalogPicks[p[0]] = {};
+          ui.catalogPicks[p[0]][p[1]] = (ui.catalogPicks[p[0]][p[1]] || 0) + 1;
+          renderCatalogModal();
+          return;
+        }
+        var dec = e.target.closest("[data-pick-dec]");
+        if (dec) {
+          var dp = dec.getAttribute("data-pick-dec").split("::");
+          if (ui.catalogPicks[dp[0]] && (ui.catalogPicks[dp[0]][dp[1]] || 0) > 0) {
+            ui.catalogPicks[dp[0]][dp[1]] -= 1;
+            renderCatalogModal();
+          }
+          return;
+        }
+        var clrSlot = e.target.closest("[data-pick-clear-slot]");
+        if (clrSlot) {
+          var sp = clrSlot.getAttribute("data-pick-clear-slot").split("::");
+          if (ui.catalogPicks[sp[0]]) {
+            ui.catalogPicks[sp[0]][sp[1]] = 0;
+            renderCatalogModal();
+          }
+          return;
+        }
+        var clrCard = e.target.closest("[data-pick-clear-card]");
+        if (clrCard) {
+          var cid = clrCard.getAttribute("data-pick-clear-card");
+          delete ui.catalogPicks[cid];
+          renderCatalogModal();
+        }
+      });
+
+      /* Delegated actions inside #tabContainer (Cards management footer + secondary tab jump + card/benefit actions) */
+      document.getElementById("tabContainer").addEventListener("click", function (e) {
+        if (e.target.closest("[data-goto-cards-tab]")) {
+          ui.activeTab = "cards";
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        if (e.target.closest("[data-open-cat]")) {
+          openCatalogModal(false);
+          return;
+        }
+
+        if (e.target.closest("[data-open-custom]")) {
+          openCardModal(null);
+          return;
+        }
+
+        if (e.target.closest("[data-open-holders]")) {
+          openHoldersModal();
+          return;
+        }
+
+        if (e.target.closest("[data-export-json]")) {
+          exportJsonBackup();
+          return;
+        }
+
+        if (e.target.closest("[data-import-json]")) {
+          document.getElementById("fileImportInput").click();
+          return;
+        }
+
+        if (e.target.closest("[data-load-demo]")) {
+          loadSampleDemoCards();
+          return;
+        }
+
+        if (e.target.closest("[data-clear-all]")) {
+          openConfirmClearModal();
+          return;
+        }
+
+        var removeCardBtn = e.target.closest("[data-remove-card]");
+        if (removeCardBtn) {
+          var rid = removeCardBtn.getAttribute("data-remove-card");
+          var targetCard = state.cards.find(function (c) { return c.id === rid; });
+          state.cards = state.cards.filter(function (c) { return c.id !== rid; });
+          if (state.cards.length === 0) state.isDemoData = false;
+          persistState(state);
+          render();
+          showToast("已移除 " + (targetCard ? targetCard.name : "卡片"));
+          return;
+        }
+
+        if (e.target.closest("[data-goto-urgent]")) {
+          ui.activeTab = "benefits";
+          ui.benefitFilter = "urgent";
+          render();
+          return;
+        }
+
+        var bfBtn = e.target.closest("[data-bf]");
+        if (bfBtn) {
+          ui.benefitFilter = bfBtn.getAttribute("data-bf");
+          render();
+          return;
+        }
+
+        var editBtn = e.target.closest("[data-edit-card]");
+        if (editBtn) {
+          openCardModal(editBtn.getAttribute("data-edit-card"));
+          return;
+        }
+
+        var logBtn = e.target.closest("[data-log-b]");
+        if (logBtn) {
+          var parts = logBtn.getAttribute("data-log-b").split("::");
+          openLogModal(parts[0], parts[1]);
+          return;
+        }
+
+        var resetBtn = e.target.closest("[data-reset-b]");
+        if (resetBtn) {
+          var rParts = resetBtn.getAttribute("data-reset-b").split("::");
+          var card = state.cards.find(function (c) { return c.id === rParts[0]; });
+          var b = card && (card.benefits || []).find(function (x) { return x.id === rParts[1]; });
+          if (b) {
+            b.used = 0;
+            persistState(state);
+            render();
+            showToast("已重置本期额度为 $0");
+          }
+        }
+      });
+
+      document.getElementById("btnAddCard").addEventListener("click", function () {
+        openCardModal(null);
+      });
+      document.getElementById("btnCloseCardModal").addEventListener("click", closeCardModal);
+      document.getElementById("btnSaveCard").addEventListener("click", saveCardFromModal);
+
+      document.getElementById("btnAddBenefitRow").addEventListener("click", function () {
+        var container = document.getElementById("benefitRowsContainer");
+        container.insertAdjacentHTML("beforeend", createBenefitEditRowHtml(null));
+      });
+
+      document.getElementById("benefitRowsContainer").addEventListener("click", function (e) {
+        var rm = e.target.closest(".b-remove");
+        if (rm) {
+          var row = rm.closest(".benefit-edit-row");
+          if (row) row.remove();
+        }
+      });
+
+      document.getElementById("btnDeleteCard").addEventListener("click", function () {
+        if (!ui.editingCardId) return;
+        state.cards = state.cards.filter(function (c) { return c.id !== ui.editingCardId; });
+        if (state.cards.length === 0) state.isDemoData = false;
+        persistState(state);
+        closeCardModal();
+        render();
+        showToast("已删除卡片");
+      });
+
+      document.getElementById("btnCloseLogModal").addEventListener("click", closeLogModal);
+      document.getElementById("logQuickBtns").addEventListener("click", function (e) {
+        var qBtn = e.target.closest("[data-qamt]");
+        if (qBtn) {
+          document.getElementById("logAmountInput").value = qBtn.getAttribute("data-qamt");
+        }
+      });
+
+      document.getElementById("btnConfirmLog").addEventListener("click", function () {
+        if (!ui.logTarget) return;
+        var amt = Number(document.getElementById("logAmountInput").value);
+        if (!(amt > 0)) {
+          showToast("请输入大于 0 的金额");
+          return;
+        }
+        var card = state.cards.find(function (c) { return c.id === ui.logTarget.cardId; });
+        var b = card && (card.benefits || []).find(function (x) { return x.id === ui.logTarget.benefitId; });
+        if (b) {
+          b.used = Math.min(Number(b.cap) || 0, +((Number(b.used) || 0) + amt).toFixed(2));
+          persistState(state);
+          closeLogModal();
+          render();
+          showToast("记账成功！已自动保存");
+        }
+      });
+
+      ["logModal", "cardModal", "catalogModal", "confirmClearModal", "holdersModal"].forEach(function (id) {
+        document.getElementById(id).addEventListener("click", function (e) {
+          if (e.target.id === id) {
+            e.target.classList.remove("open");
+          }
+        });
+      });
+
+      document.getElementById("fileImportInput").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result || ""));
+            var norm = normalizeState(parsed);
+            if (!norm) {
+              throw new Error("格式无效");
+            }
+            norm.isDemoData = false;
+            state = norm;
+            ui.holderFilter = "all";
+            ui.benefitFilter = "all";
+            persistState(state);
+            render();
+            showToast("成功导入 " + state.cards.length + " 张卡片与分组设置");
+          } catch (_) {
+            showToast("导入失败：请选择有效的备份 JSON 文件");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
